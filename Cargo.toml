@@ -1,11 +1,27 @@
-[package]
-name = "advent_of_code_rust"
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+# Dependency versions live here; each crate opts in with `name.workspace = true`.
+[workspace.dependencies]
+aoc-common = { path = "crates/aoc-common" }
+aoc-2024 = { path = "crates/aoc-2024" }
+clap = { version = "4.4.8", features = ["derive"] }
+itertools = "0.15.0"
+rayon = "1.10.0"
+reqwest = { version = "0.13.5", features = ["blocking"] }
+rand = "0.10.4"
+anyhow = "1.0.93"
+regex = "1.11.1"
+gif = "0.14.2"
+pretty_assertions = "1.4.1"
 
 #-- -Wclippy::style -Dwarnings -Dclippy::pedantic -Aclippy::cast-possible-truncation -Aclippy::must-use-candidate -Aclippy::implicit-hasher -Aclippy::missing-panics-doc -Aclippy::cast-sign-loss -Aclippy::cast-possible-wrap
-[lints.rust]
+[workspace.lints.rust]
 warnings = "deny"
 nonstandard_style = "deny"
 unused = "deny"
@@ -14,7 +30,7 @@ let_underscore = "deny"
 keyword_idents = "deny"
 future_incompatible = "deny"
 
-[lints.clippy]
+[workspace.lints.clippy]
 style = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 cast_possible_truncation = "allow"
@@ -25,18 +41,5 @@ missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 implicit_hasher = "allow"
 
-[dependencies]
-clap = { version = "4.4.8", features = ["derive"] }
-itertools = "0.15.0"
-rayon = "1.10.0"
-reqwest = { version = "0.13.5", features = ["blocking"] }
-rand = "0.10.4"
-anyhow = "1.0.93"
-regex = "1.11.1"
-gif = "0.14.2"
-
-[dev-dependencies]
-pretty_assertions = "1.4.1"
-
-[lints.cargo]
+[workspace.lints.cargo]
 unused_dependencies = "deny"

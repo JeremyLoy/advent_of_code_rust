@@ -1,0 +1,309 @@
+use aoc_common::geometry::Point;
+use itertools::Itertools;
+use std::collections::{HashMap, HashSet, VecDeque};
+
+/// Returns the 3 points diagonal to this point, in order to check if it is a corner.
+/// E.g. N+NE+E, S+SW+W.
+pub fn corner_triples(point: Point) -> [[Point; 3]; 4] {
+    [
+        [
+            Point {
+                x: point.x,
+                y: point.y - 1,
+            },
+            Point {
+                x: point.x + 1,
+                y: point.y - 1,
+            },
+            Point {
+                x: point.x + 1,
+                y: point.y,
+            },
+        ], // NE
+        [
+            Point {
+                x: point.x,
+                y: point.y - 1,
+            },
+            Point {
+                x: point.x - 1,
+                y: point.y - 1,
+            },
+            Point {
+                x: point.x - 1,
+                y: point.y,
+            },
+        ], // NW
+        [
+            Point {
+                x: point.x + 1,
+                y: point.y,
+            },
+            Point {
+                x: point.x + 1,
+                y: point.y + 1,
+            },
+            Point {
+                x: point.x,
+                y: point.y + 1,
+            },
+        ], // SE
+        [
+            Point {
+                x: point.x - 1,
+                y: point.y,
+            },
+            Point {
+                x: point.x - 1,
+                y: point.y + 1,
+            },
+            Point {
+                x: point.x,
+                y: point.y + 1,
+            },
+        ], // SW
+    ]
+}
+
+pub fn parse(input: &str) -> HashMap<Point, char> {
+    input
+        .lines()
+        .enumerate()
+        .flat_map(|(y, line)| {
+            line.chars()
+                .enumerate()
+                .map(|(x, c)| {
+                    (
+                        Point {
+                            x: x as i32,
+                            y: y as i32,
+                        },
+                        c,
+                    )
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect()
+}
+
+pub fn find_vegetable_plots(grid: &HashMap<Point, char>) -> Vec<(Vec<Point>, char)> {
+    let mut visited = HashSet::new();
+    let mut plots: Vec<(Vec<Point>, char)> = Vec::new();
+
+    for (&point, &value) in grid {
+        if visited.contains(&point) {
+            continue; // Already visited this point
+        }
+
+        let mut plot = Vec::new();
+        let mut queue = VecDeque::new();
+        queue.push_front(point);
+
+        while let Some(current) = queue.pop_back() {
+            if visited.contains(&current) {
+                continue; // Already visited this neighbor
+            }
+
+            visited.insert(current);
+            plot.push(current);
+
+            for neighbor in current.neighbors() {
+                if !visited.contains(&neighbor)
+                    && let Some(&neighbor_value) = grid.get(&neighbor)
+                    && neighbor_value == value
+                {
+                    queue.push_front(neighbor);
+                }
+            }
+        }
+
+        if !plot.is_empty() {
+            plots.push((plot, value));
+        }
+    }
+
+    plots
+}
+
+pub fn perimeter(grid: &HashMap<Point, char>, group: &[Point], vegetable: char) -> usize {
+    group
+        .iter()
+        .map(|point| {
+            4 - point
+                .neighbors()
+                .iter()
+                .filter(|p| grid.get(p).is_some_and(|v| *v == vegetable))
+                .count()
+        })
+        .sum()
+}
+
+pub fn count_corners(grid: &HashMap<Point, char>, plot: &[Point], vegetable: char) -> usize {
+    let mut corners = 0;
+
+    for point in plot {
+        for corner in corner_triples(*point) {
+            let (left, corner, right) = corner.iter().map(|p| grid.get(p)).collect_tuple().unwrap();
+
+            // ...
+            // VV.
+            // VV.   NE case, checking the middle
+            let is_exterior =
+                left.is_none_or(|c| *c != vegetable) & right.is_none_or(|v| *v != vegetable);
+
+            // VV.
+            // VVV
+            // VVV NE case, checking the middle
+            let is_interior = left.is_some_and(|c| *c == vegetable)
+                && left == right
+                && corner.is_none_or(|c| *c != vegetable);
+
+            if is_exterior || is_interior {
+                corners += 1;
+            }
+        }
+    }
+
+    corners
+}
+
+pub fn sum_perimeter_area(grid: &HashMap<Point, char>, groupings: &[(Vec<Point>, char)]) -> usize {
+    groupings
+        .iter()
+        .map(|(group, vegetable)| {
+            let area = group.len();
+            let perimeter = perimeter(grid, group, *vegetable);
+            perimeter * area
+        })
+        .sum()
+}
+
+pub fn sum_sides_area(grid: &HashMap<Point, char>, plots: &[(Vec<Point>, char)]) -> usize {
+    plots
+        .iter()
+        .map(|(plot, vegetable)| {
+            let area = plot.len();
+            let num_sides = count_corners(grid, plot, *vegetable);
+            num_sides * area
+        })
+        .sum()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAMPLE: &str = "\
+RRRRIICCFF
+RRRRIICCCF
+VVRRRCCFFF
+VVRCCCJFFF
+VVVVCJJCFE
+VVIVCCJJEE
+VVIIICJJEE
+MIIIIIJJEE
+MIIISIJEEE
+MMMISSJEEE
+";
+    const SAMPLE_2: &str = "\
+AAAA
+BBCD
+BBCC
+EEEC
+";
+    const SAMPLE_3: &str = "\
+EEEEE
+EXXXX
+EEEEE
+EXXXX
+EEEEE
+";
+    const SAMPLE_4: &str = "\
+AAAAAA
+AAABBA
+AAABBA
+ABBAAA
+ABBAAA
+AAAAAA
+";
+    const SAMPLE_5: &str = "\
+OOOOO
+OXOXO
+OOOOO
+OXOXO
+OOOOO
+";
+    const INPUT: &str = include_str!("../../../input/2024/12.txt");
+
+    #[test]
+    fn test_1_sample() {
+        let input = parse(SAMPLE);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_perimeter_area(&input, &plots);
+
+        assert_eq!(sum, 1_930);
+    }
+
+    #[test]
+    fn test_1() {
+        let input = parse(INPUT);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_perimeter_area(&input, &plots);
+
+        assert_eq!(sum, 1_421_958);
+    }
+
+    #[test]
+    fn test_2_sample() {
+        let input = parse(SAMPLE);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_sides_area(&input, &plots);
+
+        assert_eq!(sum, 1_206);
+    }
+
+    #[test]
+    fn test_2_sample_2() {
+        let input = parse(SAMPLE_2);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_sides_area(&input, &plots);
+
+        assert_eq!(sum, 80);
+    }
+
+    #[test]
+    fn test_2_sample_3() {
+        let input = parse(SAMPLE_3);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_sides_area(&input, &plots);
+
+        assert_eq!(sum, 236);
+    }
+
+    #[test]
+    fn test_2_sample_4() {
+        let input = parse(SAMPLE_4);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_sides_area(&input, &plots);
+
+        assert_eq!(sum, 368);
+    }
+
+    #[test]
+    fn test_2_sample_5() {
+        let input = parse(SAMPLE_5);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_sides_area(&input, &plots);
+
+        assert_eq!(sum, 436);
+    }
+
+    #[test]
+    fn test_2() {
+        let input = parse(INPUT);
+        let plots = find_vegetable_plots(&input);
+        let sum = sum_sides_area(&input, &plots);
+
+        assert_eq!(sum, 885_394);
+    }
+}

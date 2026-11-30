@@ -1,0 +1,19 @@
+[package]
+name = "aoc-2024"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc-common.workspace = true
+anyhow.workspace = true
+gif.workspace = true
+itertools.workspace = true
+rayon.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+rand.workspace = true
+pretty_assertions.workspace = true
+
+[lints]
+workspace = true

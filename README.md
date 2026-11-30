@@ -25,14 +25,16 @@ If you're a human who is tempted to ask an agent for "just the answer": don't. T
 
 ## Layout
 
+A Cargo workspace: one crate per year, plus a shared crate and a tools crate.
+
 ```
-src/
-  lib.rs              # declares one `pub mod _YYYY;` per year
-  input_parsing.rs    # shared parsing helpers used by the solutions' tests
-  _2021/ _2023/ _2024/
-    mod.rs
-    _DD.rs            # one file per day: solution functions plus its tests
-  bin/                # scaffold, plus one-off generators for a couple of 2024 days
+Cargo.toml            # virtual workspace: shared lints and dependency versions
+crates/
+  aoc-common/         # shared helpers: geometry (Point, Direction), input_parsing
+  aoc-2021/ aoc-2023/ aoc-2024/
+    src/lib.rs        # one `pub mod _DD;` per day
+    src/_DD.rs        # one file per day: solution functions plus its tests
+  aoc-tools/          # scaffold, plus one-off generators for a couple of 2024 days
 input/                # puzzle inputs (gitignored), laid out as input/<year>/<DD>.txt
 chat_dumps/           # saved conversations from learning Rust along the way
 ```
@@ -43,7 +45,7 @@ Puzzle inputs are not committed (Advent of Code asks that they not be shared), b
 
 ## Scaffolding
 
-Downloads the inputs for a range of days and generates a starter `src/_<year>/_<DD>.rs` for each, with a test template, and appends it to that year's `mod.rs`.
+Downloads the inputs for a range of days and generates a starter `crates/aoc-<year>/src/_<DD>.rs` for each, with a test template, and appends it to that year's `lib.rs`. It refuses to overwrite a day file that already exists.
 
 ```shell
 cargo run --bin scaffold -- <year> <start_day> <session> [end_day]
@@ -53,13 +55,13 @@ cargo run --bin scaffold -- 2024 5 "$AOC_SESSION"
 cargo run --bin scaffold -- 2024 6 "$AOC_SESSION" 10
 ```
 
-`<session>` is the value of your adventofcode.com `session` cookie. The script requires it, so the `[session]` slot is only optional in the CLI help. For a brand-new year, also add `pub mod _<year>;` to `src/lib.rs` by hand, because the script only creates and updates the year's `mod.rs`.
+`<session>` is the value of your adventofcode.com `session` cookie. The script requires it, so the `[session]` slot is only optional in the CLI help. For a brand-new year the script also creates the `crates/aoc-<year>` crate (its `Cargo.toml` and `lib.rs`), and `crates/*` picks it up as a workspace member automatically.
 
 ## Development
 
 ```shell
 cargo fmt
-cargo clippy --all-targets    # lints are strict: warnings and clippy::pedantic are denied
-cargo test _2024::_05         # one day (filter by module path)
-cargo test --release          # everything
+cargo clippy --workspace --all-targets   # lints are strict: warnings and clippy::pedantic are denied
+cargo test -p aoc-2024 _05               # one day (one crate, filtered by module name)
+cargo test --workspace --release         # everything
 ```

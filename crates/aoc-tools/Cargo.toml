@@ -1,0 +1,13 @@
+[package]
+name = "aoc-tools"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc-2024.workspace = true
+clap.workspace = true
+itertools.workspace = true
+reqwest.workspace = true
+
+[lints]
+workspace = true
