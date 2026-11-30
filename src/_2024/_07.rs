@@ -15,7 +15,7 @@ pub fn parse(input: &str) -> Result<Vec<(u64, Vec<u64>)>> {
                 .split_whitespace()
                 .map(|s| {
                     s.parse()
-                        .map_err(|e| anyhow!("failed to parse line {line_number}: {}", e))
+                        .map_err(|e| anyhow!("failed to parse line {line_number}: {e}"))
                 })
                 .collect::<Result<Vec<_>>>()?;
             Ok((left, right))

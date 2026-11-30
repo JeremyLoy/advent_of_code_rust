@@ -59,6 +59,10 @@ where
             .map(str::trim)
             .filter_map(string_parser)
             .collect_vec(),
-        Comma => str.split(',').filter_map(string_parser).collect_vec(),
+        Comma => str
+            .split(',')
+            .map(str::trim)
+            .filter_map(string_parser)
+            .collect_vec(),
     }
 }

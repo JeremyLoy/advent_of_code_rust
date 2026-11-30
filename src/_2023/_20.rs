@@ -131,7 +131,7 @@ impl Machine {
             match signal {
                 High => *high_count += 1,
                 Low => *low_count += 1,
-            };
+            }
             match (signal, dest.as_str()) {
                 (High, "rx") => rx_hit_high_times += 1,
                 (Low, "rx") => rx_hit_low_times += 1,
@@ -141,34 +141,22 @@ impl Machine {
                 match (module, signal) {
                     (m @ FlipFlop(Power::Off), Low) => {
                         *m = FlipFlop(Power::On);
-                        queue.extend(
-                            destinations
-                                .iter()
-                                .map(|n| (dest.clone(), High, n.to_string())),
-                        );
+                        queue.extend(destinations.iter().map(|n| (dest.clone(), High, n.clone())));
                     }
                     (m @ FlipFlop(Power::On), Low) => {
                         *m = FlipFlop(Power::Off);
-                        queue.extend(
-                            destinations
-                                .iter()
-                                .map(|n| (dest.clone(), Low, n.to_string())),
-                        );
+                        queue.extend(destinations.iter().map(|n| (dest.clone(), Low, n.clone())));
                     }
                     (FlipFlop(_), High) => (),
                     (Conjunction(seen), _) => {
                         seen.borrow_mut().insert(source, signal);
                         if seen.borrow().values().all(|pulse| *pulse == High) {
                             queue.extend(
-                                destinations
-                                    .iter()
-                                    .map(|n| (dest.clone(), Low, n.to_string())),
+                                destinations.iter().map(|n| (dest.clone(), Low, n.clone())),
                             );
                         } else {
                             queue.extend(
-                                destinations
-                                    .iter()
-                                    .map(|n| (dest.clone(), High, n.to_string())),
+                                destinations.iter().map(|n| (dest.clone(), High, n.clone())),
                             );
                         }
                     }
@@ -242,7 +230,7 @@ broadcaster -> a
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "too slow: does not finish within 60s even in release"]
     fn test_2() {
         let mut machine: Machine = INPUT.parse().unwrap();
         let mut queue: VecDeque<(String, Pulse, String)> = machine

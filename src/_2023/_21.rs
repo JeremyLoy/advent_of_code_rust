@@ -69,7 +69,7 @@ impl Garden {
         let mut seen = HashSet::new();
         for point in points_within_manhattan_distance(self.start, steps, self.size) {
             if let Some(Soil) = self.grid.get(&point) {
-                let man_dist_even = manhattan_distance(self.start, point) % 2 == 0;
+                let man_dist_even = manhattan_distance(self.start, point).is_multiple_of(2);
                 if even_steps == man_dist_even {
                     seen.insert(point);
                 }
@@ -191,7 +191,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 sample does not match expected"]
     fn test_2_sample() {
         let garden = parse(SAMPLE);
 
@@ -204,7 +204,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "too slow: does not finish within 60s even in release"]
     fn test_2() {
         let garden = parse(INPUT);
 

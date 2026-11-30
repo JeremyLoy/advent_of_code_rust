@@ -102,7 +102,7 @@ impl MemorySpace {
         let mut result = None;
 
         while low <= high {
-            let mid = (low + high) >> 1;
+            let mid = usize::midpoint(low, high);
             self.fall(mid);
             if self.shortest_path().is_none() {
                 result = Some(mid);

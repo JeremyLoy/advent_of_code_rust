@@ -152,7 +152,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 does not match expected"]
     fn test_2_sample() {
         let hailstones = parse(SAMPLE).unwrap();
 
@@ -170,7 +170,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 does not match expected"]
     fn test_2() {
         let hailstones = parse(INPUT).unwrap();
 

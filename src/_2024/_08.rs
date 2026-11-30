@@ -39,8 +39,8 @@ pub fn parse(input: &str) -> Result<Grid> {
 pub fn solve(input: &Grid) -> usize {
     input
         .data
-        .iter()
-        .flat_map(|(_, points)| {
+        .values()
+        .flat_map(|points| {
             points.iter().permutations(2).map(|pairs| {
                 let (a, b) = (pairs[0], pairs[1]);
                 let (vx, vy) = (b.0 - a.0, b.1 - a.1);
@@ -55,8 +55,8 @@ pub fn solve(input: &Grid) -> usize {
 pub fn solve2(input: &Grid) -> usize {
     input
         .data
-        .iter()
-        .flat_map(|(_, points)| {
+        .values()
+        .flat_map(|points| {
             points.iter().permutations(2).flat_map(|pairs| {
                 let (a, b) = (*pairs[0], *pairs[1]);
                 // include the initial points in the result

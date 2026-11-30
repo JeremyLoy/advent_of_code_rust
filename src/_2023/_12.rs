@@ -124,7 +124,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "passes (~2s in debug); ignored by default, safe to re-enable"]
     fn test_1() {
         let input = parse(INPUT);
 
@@ -135,7 +135,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "too slow: does not finish within 60s even in release"]
     fn test_2_sample() {
         let mut input = parse(SAMPLE);
         input.iter_mut().for_each(Record::expand);
@@ -147,7 +147,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "too slow: does not finish within 60s even in release"]
     fn test_2() {
         let mut input = parse(INPUT);
         input.iter_mut().for_each(Record::expand);

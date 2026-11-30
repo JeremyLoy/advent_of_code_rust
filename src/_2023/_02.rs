@@ -5,9 +5,9 @@ use std::str::FromStr;
 
 #[derive(Copy, Clone)]
 pub struct Set {
-    blue_count: i32,
-    green_count: i32,
-    red_count: i32,
+    blue: i32,
+    green: i32,
+    red: i32,
 }
 
 impl FromStr for Set {
@@ -28,15 +28,15 @@ impl FromStr for Set {
             })
             .fold(
                 Set {
-                    blue_count: 0,
-                    green_count: 0,
-                    red_count: 0,
+                    blue: 0,
+                    green: 0,
+                    red: 0,
                 },
                 |mut set, color| {
                     match color {
-                        Blue(count) => set.blue_count += count,
-                        Green(count) => set.green_count += count,
-                        Red(count) => set.red_count += count,
+                        Blue(count) => set.blue += count,
+                        Green(count) => set.green += count,
+                        Red(count) => set.red += count,
                     }
                     set
                 },
@@ -76,11 +76,9 @@ pub fn parse_batch_games(input: impl Iterator<Item = String>) -> Option<Vec<Game
 }
 
 pub fn is_impossible(game: &Game, max: &Set) -> bool {
-    game.sets.iter().all(|s| {
-        s.blue_count <= max.blue_count
-            && s.green_count <= max.green_count
-            && s.red_count <= max.red_count
-    })
+    game.sets
+        .iter()
+        .all(|s| s.blue <= max.blue && s.green <= max.green && s.red <= max.red)
 }
 
 pub fn sum_impossible_game_ids(games: &[Game], max: Set) -> i32 {
@@ -93,19 +91,19 @@ pub fn sum_impossible_game_ids(games: &[Game], max: Set) -> i32 {
 
 pub fn calculate_power(game: &Game) -> i32 {
     let min = Set {
-        blue_count: i32::MIN,
-        green_count: i32::MIN,
-        red_count: i32::MIN,
+        blue: i32::MIN,
+        green: i32::MIN,
+        red: i32::MIN,
     };
 
     let min = game.sets.iter().fold(min, |mut min, set| {
-        min.blue_count = cmp::max(min.blue_count, set.blue_count);
-        min.green_count = cmp::max(min.green_count, set.green_count);
-        min.red_count = cmp::max(min.red_count, set.red_count);
+        min.blue = cmp::max(min.blue, set.blue);
+        min.green = cmp::max(min.green, set.green);
+        min.red = cmp::max(min.red, set.red);
         min
     });
 
-    min.blue_count * min.green_count * min.red_count
+    min.blue * min.green * min.red
 }
 
 pub fn sum_of_powers(games: &[Game]) -> i32 {
@@ -172,9 +170,9 @@ Game 4: 1 green, 3 red, 6 blue; 3 green, 6 red; 3 green, 15 blue, 14 red
 Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green\
 "));
         let max = Set {
-            blue_count: 14,
-            green_count: 13,
-            red_count: 12,
+            blue: 14,
+            green: 13,
+            red: 12,
         };
 
         let games = parse_batch_games(input).unwrap();
@@ -186,9 +184,9 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green\
     fn test_1() {
         let input = to_lines(Path("input/2023/02.txt"));
         let max = Set {
-            blue_count: 14,
-            green_count: 13,
-            red_count: 12,
+            blue: 14,
+            green: 13,
+            red: 12,
         };
 
         let games = parse_batch_games(input).unwrap();

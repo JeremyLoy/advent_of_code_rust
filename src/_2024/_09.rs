@@ -14,6 +14,7 @@ pub enum Block {
 
 pub fn parse(input: &str) -> Result<Disk> {
     let blocks_grouped: Vec<Vec<Block>> = input
+        .trim()
         .chars()
         .chunks(2)
         .into_iter()
@@ -73,7 +74,7 @@ impl Disk {
     pub fn defrag_groups(&mut self) -> u64 {
         for back_idx in (0..self.blocks_grouped.len()).rev() {
             let back = self.blocks_grouped.get(back_idx).unwrap();
-            if back.iter().any(|&b| b == Block::Empty) {
+            if back.contains(&Block::Empty) {
                 continue;
             }
             let mut front_idx = 0;

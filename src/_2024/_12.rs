@@ -179,15 +179,15 @@ pub fn count_corners(grid: &HashMap<Point, char>, plot: &[Point], vegetable: cha
             // ...
             // VV.
             // VV.   NE case, checking the middle
-            let is_exterior = (left.is_some_and(|c| *c != vegetable) || left.is_none())
-                & (right.is_some_and(|v| *v != vegetable) || right.is_none());
+            let is_exterior =
+                left.is_none_or(|c| *c != vegetable) & right.is_none_or(|v| *v != vegetable);
 
             // VV.
             // VVV
             // VVV NE case, checking the middle
             let is_interior = left.is_some_and(|c| *c == vegetable)
                 && left == right
-                && (corner.is_none() || corner.is_some_and(|c| *c != vegetable));
+                && corner.is_none_or(|c| *c != vegetable);
 
             if is_exterior || is_interior {
                 corners += 1;

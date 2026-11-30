@@ -49,7 +49,7 @@ impl System {
                                 "A" => return true,
                                 "R" => return false,
                                 _ => cur = destination.as_str(),
-                            };
+                            }
                             break;
                         }
                     }
@@ -190,7 +190,7 @@ hdj{m>838:A,pv}
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 does not match expected"]
     fn test_2_sample() {
         let system: System = SAMPLE.parse().unwrap();
 
@@ -198,7 +198,7 @@ hdj{m>838:A,pv}
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 does not match expected"]
     fn test_2() {
         let system: System = INPUT.parse().unwrap();
 

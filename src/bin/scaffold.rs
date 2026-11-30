@@ -84,10 +84,9 @@ fn scaffold_files() {
     create_dir_all(&src_directory).expect("Failed to create src directory");
 
     let mut mod_file = OpenOptions::new()
-        .write(true)
         .append(true)
-        .open(format!("{}/mod.rs", &src_directory))
-        .or_else(|_| File::create(format!("{}/mod.rs", &src_directory)))
+        .open(format!("{src_directory}/mod.rs"))
+        .or_else(|_| File::create(format!("{src_directory}/mod.rs")))
         .expect("Unable to open file");
 
     for i in start..=end.unwrap_or(start) {
@@ -97,7 +96,7 @@ fn scaffold_files() {
         fs::write(
             &file_name,
             format!(
-                r##"use anyhow::{{anyhow, Result}};
+                r#"use anyhow::{{anyhow, Result}};
 use itertools::Itertools;
 
 pub fn parse(input: &str) -> Result<i32> {{
@@ -145,11 +144,11 @@ mod tests {{
 
         assert_eq!(input, 1 + 1);
     }}
-}}"##,
+}}"#,
             ),
         )
         .expect("Unable to write src file");
 
-        writeln!(mod_file, "pub mod _{};", &day).expect("Unable to write to mod line");
+        writeln!(mod_file, "pub mod _{day};").expect("Unable to write to mod line");
     }
 }

@@ -44,10 +44,7 @@ pub fn parse(input: &str) -> Result<HashMap<Point, u8>> {
                 );
             } else {
                 return Err(anyhow!(
-                    "Invalid character in input at line {}, column {}: '{}'",
-                    y,
-                    x,
-                    ch
+                    "Invalid character in input at line {y}, column {x}: '{ch}'"
                 ));
             }
         }

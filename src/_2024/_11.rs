@@ -19,7 +19,7 @@ where
 
 impl Stone for u64 {
     fn is_even(&self) -> bool {
-        self % 2 == 0
+        self.is_multiple_of(2)
     }
 
     // log10(1234) + 1 = 3 + 1 = 4

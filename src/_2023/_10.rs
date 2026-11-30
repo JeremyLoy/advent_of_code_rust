@@ -281,7 +281,7 @@ S┘.└┐
     const INPUT: &str = include_str!("../../input/2023/10.txt");
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: parsed maze does not match expected output"]
     fn test_parse() {
         let maze_1 = parse_maze(SAMPLE_1);
         let maze_2 = parse_maze(SAMPLE_2);
@@ -301,7 +301,7 @@ S┘.└┐
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "prints the loop for visual debugging; no assertions"]
     fn print_loop_only() {
         let mut maze_1 = parse_maze(SAMPLE_1);
         let mut maze_2 = parse_maze(SAMPLE_2);
@@ -319,13 +319,13 @@ S┘.└┐
         let printed_6 = only_loop_as_string(&mut maze_6.1, 20, 10, Point { x: 4, y: 0 });
         let printed_input = only_loop_as_string(&mut input.1, 140, 140, Point { x: 119, y: 72 });
 
-        println!("{}\n", &printed_1);
-        println!("{}\n", &printed_2);
-        println!("{}\n", &printed_3);
-        println!("{}\n", &printed_4);
-        println!("{}\n", &printed_5);
-        println!("{}\n", &printed_6);
-        println!("{}\n", &printed_input);
+        println!("{printed_1}\n");
+        println!("{printed_2}\n");
+        println!("{printed_3}\n");
+        println!("{printed_4}\n");
+        println!("{printed_5}\n");
+        println!("{printed_6}\n");
+        println!("{printed_input}\n");
     }
 
     #[test]

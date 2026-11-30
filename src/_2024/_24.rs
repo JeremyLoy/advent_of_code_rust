@@ -100,19 +100,16 @@ impl Machine {
             for gate in gates.unwrap() {
                 let a = self.wires_to_values.get(&gate.input_a);
                 let b = self.wires_to_values.get(&gate.input_b);
-                match (a, b) {
-                    (Some(&a), Some(&b)) => {
-                        let op = gate.operation;
-                        let output = op(a, b);
+                if let (Some(&a), Some(&b)) = (a, b) {
+                    let op = gate.operation;
+                    let output = op(a, b);
 
-                        // for pt 2, conditionally swap the outputs
-                        let output_wire = self.swaps.get(&gate.output).unwrap_or(&gate.output);
+                    // for pt 2, conditionally swap the outputs
+                    let output_wire = self.swaps.get(&gate.output).unwrap_or(&gate.output);
 
-                        self.wires_to_values.insert(output_wire.to_string(), output);
-                        self.input_queue.push(output_wire.clone());
-                    }
-                    _ => continue,
-                };
+                    self.wires_to_values.insert(output_wire.clone(), output);
+                    self.input_queue.push(output_wire.clone());
+                }
             }
         }
     }

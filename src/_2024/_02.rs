@@ -62,7 +62,7 @@ pub fn parse(input: &str) -> Result<Vec<Report>> {
             line.split_whitespace()
                 .map(str::parse::<i32>)
                 .process_results(|res| Report(res.collect()))
-                .map_err(|e| anyhow!("failed to parse line {line_number}: {}", e))
+                .map_err(|e| anyhow!("failed to parse line {line_number}: {e}"))
         })
         .collect()
 }

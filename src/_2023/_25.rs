@@ -35,7 +35,7 @@ fn combine_nodes(graph: &mut HashMap<String, Vec<String>>, a: &str, b: &str) {
     let b_connected = graph.get(b).unwrap().clone();
 
     graph.insert(
-        new_node.to_string(),
+        new_node.clone(),
         a_connected
             .into_iter()
             .filter(|v| v != b)

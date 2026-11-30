@@ -125,8 +125,8 @@ fn calculate_shortest_path(start: char, end: char, keypad: Keypad) -> Vec<char> 
             let b_index = order.iter().position(|&x| x == *b).unwrap_or(usize::MAX);
 
             match a_index.cmp(&b_index) {
-                Ordering::Equal => continue, // If the elements are equal, compare the next
-                other => return other,       // Return `Less` or `Greater` immediately
+                Ordering::Equal => {}  // If the elements are equal, compare the next
+                other => return other, // Return `Less` or `Greater` immediately
             }
         }
 

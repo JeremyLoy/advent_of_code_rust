@@ -44,10 +44,10 @@ pub fn parse(input: &str) -> Result<(Vec<i32>, Vec<i32>)> {
                 .ok_or_else(|| anyhow!("row {line_number} did not contain exactly two items"))
                 .and_then(|(left_result, right_result)| {
                     let left = left_result.map_err(|e| {
-                        anyhow!("failed to parse left item for line {line_number}: {}", e)
+                        anyhow!("failed to parse left item for line {line_number}: {e}")
                     })?;
                     let right = right_result.map_err(|e| {
-                        anyhow!("failed to parse right item for line {line_number}: {}", e)
+                        anyhow!("failed to parse right item for line {line_number}: {e}")
                     })?;
                     Ok((left, right))
                 })

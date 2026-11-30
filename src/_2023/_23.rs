@@ -216,7 +216,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 does not match expected"]
     fn test_2_sample() {
         let island: SnowIsland = SAMPLE.parse().unwrap();
 
@@ -224,7 +224,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "currently failing: part 2 does not match expected"]
     fn test_2() {
         let island: SnowIsland = INPUT.parse().unwrap();
 

@@ -7,23 +7,23 @@ edition = "2021"
 #-- -Wclippy::style -Dwarnings -Dclippy::pedantic -Aclippy::cast-possible-truncation -Aclippy::must-use-candidate -Aclippy::implicit-hasher -Aclippy::missing-panics-doc -Aclippy::cast-sign-loss -Aclippy::cast-possible-wrap
 [lints.rust]
 warnings = "deny"
-nonstandard-style = "deny"
+nonstandard_style = "deny"
 unused = "deny"
-refining-impl-trait = "deny"
-let-underscore = "deny"
-keyword-idents = "deny"
-future-incompatible = "deny"
+refining_impl_trait = "deny"
+let_underscore = "deny"
+keyword_idents = "deny"
+future_incompatible = "deny"
 
 [lints.clippy]
 style = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
-cast-possible-truncation = "allow"
-cast-possible-wrap = "allow"
-cast-sign-loss = "allow"
-must-use-candidate = "allow"
-missing-errors-doc = "allow"
-missing-panics-doc = "allow"
-implicit-hasher = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+implicit_hasher = "allow"
 
 [dependencies]
 clap = { version = "4.4.8", features = ["derive"] }

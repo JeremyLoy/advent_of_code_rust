@@ -222,7 +222,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "slow in debug (~14s); run with --release"]
     fn test_2() {
         let mut space = parse(INPUT);
         space.settle();

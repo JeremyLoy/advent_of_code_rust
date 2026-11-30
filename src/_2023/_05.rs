@@ -225,7 +225,7 @@ humidity-to-location map:
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "slow in debug (~30s); run with --release"]
     fn test_2() {
         let input = Path("input/2023/05.txt");
 

@@ -315,11 +315,8 @@ impl Warehouse {
                         Tile::Robot => {
                             pieces_to_move.push(current_position);
                             queue.push_back(current_position + *direction);
-                            continue;
                         }
-                        Tile::Empty => {
-                            continue;
-                        }
+                        Tile::Empty => {}
                         Tile::BoxLeft => {
                             pieces_to_move.push(current_position);
                             queue.push_back(current_position + *direction);

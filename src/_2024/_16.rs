@@ -105,8 +105,8 @@ impl Maze {
             // Skip if we've been here at a lower cost
             if visited
                 .get(&(current.point, current.direction))
-                .filter(|&&c| c < current.cost)
-                .is_some()
+                .as_ref()
+                .is_some_and(|&&c| c < current.cost)
             {
                 continue;
             }
