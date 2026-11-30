@@ -55,8 +55,8 @@ pub fn parse_batch_calibration_values(
 mod tests {
     use super::ParseMode::*;
     use super::*;
-    use crate::input_parsing::to_lines;
     use crate::input_parsing::Input::{Path, Raw};
+    use crate::input_parsing::to_lines;
 
     #[test]
     fn test_1_sample() {

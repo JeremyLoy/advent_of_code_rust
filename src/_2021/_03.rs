@@ -92,7 +92,7 @@ pub fn binary_str_to_decimal(binary: &str) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::{to_lines, Input::*};
+    use crate::input_parsing::{Input::*, to_lines};
 
     #[test]
     fn test_1_sample() {

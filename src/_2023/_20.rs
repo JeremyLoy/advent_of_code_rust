@@ -1,10 +1,10 @@
+use Module::{Broadcaster, Conjunction, FlipFlop};
+use Pulse::{High, Low};
 use itertools::Itertools;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::rc::Rc;
 use std::str::FromStr;
-use Module::{Broadcaster, Conjunction, FlipFlop};
-use Pulse::{High, Low};
 
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub enum Pulse {
@@ -61,7 +61,7 @@ impl FromStr for Machine {
         let conjunctions_by_key: HashMap<String, Rc<RefCell<HashMap<String, Pulse>>>> = map
             .iter()
             .filter_map(|it| {
-                if let Conjunction(map) = &it.1 .0 {
+                if let Conjunction(map) = &it.1.0 {
                     Some((it.0.clone(), Rc::clone(map)))
                 } else {
                     None

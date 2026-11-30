@@ -1,5 +1,5 @@
 use std::fs;
-use std::fs::{create_dir_all, File, OpenOptions};
+use std::fs::{File, OpenOptions, create_dir_all};
 use std::io::prelude::*;
 use std::path::Path;
 

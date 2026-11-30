@@ -1,7 +1,7 @@
+use Direction::{East, North, South, West};
 use std::fmt;
 use std::fmt::Display;
 use std::ops::Range;
-use Direction::{East, North, South, West};
 
 pub struct Dish {
     grid: Vec<Vec<char>>,
@@ -51,10 +51,8 @@ fn get_windows(column: &[char]) -> Vec<Range<usize>> {
             }
         }
     }
-    if in_sequence {
-        if let Some(s) = start {
-            windows.push(s..column.len());
-        }
+    if in_sequence && let Some(s) = start {
+        windows.push(s..column.len());
     }
     windows
 }

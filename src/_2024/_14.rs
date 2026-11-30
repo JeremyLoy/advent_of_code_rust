@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow, ensure};
 use gif::{Encoder, Frame, Repeat};
 use std::collections::HashSet;
 use std::fs::File;
@@ -16,9 +16,16 @@ pub fn parse(input: &str) -> Result<Vec<(i32, i32, i32, i32)>> {
         })
         .collect::<Result<Vec<i32>>>()?;
 
-    Ok(numbers
-        .chunks(4)
-        .map(|chunk| (chunk[0], chunk[1], chunk[2], chunk[3]))
+    let (chunks, remainder) = numbers.as_chunks::<4>();
+    ensure!(
+        remainder.is_empty(),
+        "expected a multiple of 4 numbers, found {} extra",
+        remainder.len()
+    );
+
+    Ok(chunks
+        .iter()
+        .map(|&[x, y, vx, vy]| (x, y, vx, vy))
         .collect())
 }
 

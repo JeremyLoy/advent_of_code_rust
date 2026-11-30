@@ -1,5 +1,6 @@
-use anyhow::{anyhow, Result};
-use itertools::{repeat_n, Itertools};
+use anyhow::{Result, anyhow};
+use itertools::Itertools;
+use std::iter::repeat_n;
 
 pub fn parse(input: &str) -> Result<Vec<(u64, Vec<u64>)>> {
     input

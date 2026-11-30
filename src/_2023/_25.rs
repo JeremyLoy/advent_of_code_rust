@@ -1,11 +1,11 @@
 use itertools::Itertools;
-use rand::prelude::{IteratorRandom, SliceRandom};
-use rand::thread_rng;
+use rand::prelude::{IndexedRandom, IteratorRandom};
+use rand::rng;
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::str::FromStr;
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Clone)]
 pub struct WiringDiagram {
@@ -66,7 +66,7 @@ impl WiringDiagram {
         (0..u128::MAX)
             .into_par_iter()
             .map(|_| {
-                let mut rng = thread_rng();
+                let mut rng = rng();
                 let found = Arc::clone(&found);
                 loop {
                     let mut graph = self.graph.clone();

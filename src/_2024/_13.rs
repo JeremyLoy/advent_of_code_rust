@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use itertools::Itertools;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -22,7 +22,8 @@ pub struct Machine {
 
 pub fn parse(input: &str) -> Result<Vec<Machine>> {
     let re = regex::Regex::new(r".*X[=+-](\d+).*Y[=+-](\d+)")?;
-    let machines = input
+
+    input
         .split("\n\n")
         .enumerate()
         .map(|(machine_num, machine)| {
@@ -49,8 +50,7 @@ pub fn parse(input: &str) -> Result<Vec<Machine>> {
                 prize: Prize { x: px, y: py },
             })
         })
-        .collect();
-    machines
+        .collect()
 }
 
 fn determinant(a: i64, b: i64, c: i64, d: i64) -> i64 {

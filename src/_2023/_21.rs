@@ -1,5 +1,4 @@
 use crate::_2023::_21::Plot::{Rock, Soil};
-use std::cell::RefCell;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 pub enum Plot {
@@ -43,25 +42,25 @@ pub struct Garden {
 
 impl Garden {
     pub fn reachable_soil(&self, steps: usize) -> usize {
-        let mut next_queue: RefCell<VecDeque<Point>> = RefCell::new(VecDeque::new());
-        let mut current_queue: RefCell<VecDeque<Point>> = RefCell::new(VecDeque::new());
-        next_queue.get_mut().push_front(self.start);
+        let mut next_queue: VecDeque<Point> = VecDeque::new();
+        let mut current_queue: VecDeque<Point> = VecDeque::new();
+        next_queue.push_front(self.start);
         for _ in 0..steps {
-            (current_queue, next_queue) = (next_queue, current_queue);
+            std::mem::swap(&mut current_queue, &mut next_queue);
             let mut seen: HashSet<Point> = HashSet::new();
-            while let Some(point) = current_queue.get_mut().pop_front() {
+            while let Some(point) = current_queue.pop_front() {
                 for neighbor in point.neighbors() {
-                    if let Some(Soil) = self.grid.get(&neighbor) {
-                        if !seen.contains(&neighbor) {
-                            next_queue.get_mut().push_back(neighbor);
-                            seen.insert(neighbor);
-                        }
+                    if let Some(Soil) = self.grid.get(&neighbor)
+                        && !seen.contains(&neighbor)
+                    {
+                        next_queue.push_back(neighbor);
+                        seen.insert(neighbor);
                     }
                 }
             }
         }
 
-        next_queue.get_mut().len()
+        next_queue.len()
     }
 
     pub fn reachable_soil_math(&self, steps: i64) -> i64 {
@@ -84,7 +83,7 @@ impl Garden {
             let mut row = Vec::new();
             for x in 0..self.size {
                 let point = &Point { x, y };
-                if seen.get(point).is_some() {
+                if seen.contains(point) {
                     row.push('0');
                 } else {
                     match self.grid.get(point).unwrap() {

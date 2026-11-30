@@ -50,10 +50,10 @@ impl BingoBoard {
     pub fn mark(&mut self, number: i32) {
         for row in &mut self.0 {
             for cell in row {
-                if let BingoCell::Unmarked(value) = cell {
-                    if *value == number {
-                        *cell = BingoCell::Marked(number);
-                    }
+                if let BingoCell::Unmarked(value) = cell
+                    && *value == number
+                {
+                    *cell = BingoCell::Marked(number);
                 }
             }
         }
@@ -116,7 +116,7 @@ pub fn play_bingo(calls: Vec<i32>, mut boards: Vec<BingoBoard>) -> Vec<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::{to_lines, Input::*};
+    use crate::input_parsing::{Input::*, to_lines};
     #[test]
     fn test_1_sample() {
         let input = to_lines(Raw("

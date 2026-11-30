@@ -77,7 +77,7 @@ pub fn count_overlapping_points(grid: HashMap<Point, i32>) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::{to_lines, Input::*};
+    use crate::input_parsing::{Input::*, to_lines};
     #[test]
     fn test_1_sample() {
         let input = to_lines(Raw("

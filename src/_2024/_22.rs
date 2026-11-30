@@ -52,14 +52,14 @@ pub fn solve(input: &str) -> (i64, u16) {
                 Some(next)
             })
             .take(2_000)
-            .tuple_windows()
+            .array_windows()
             // get the last most base 10 digit, and the diff between previous
             // converting to i8 as these numbers will always be between -9 and +9
             // u16 is used for the banana total to keep the vec as small as possible.
             // if the puzzle required a larger total number of bananas, than this is what would be increased
-            .map(|(a, b)| ((b % 10) as u16, (b % 10 - a % 10) as i8))
-            .tuple_windows()
-            .for_each(|(a, b, c, d)| {
+            .map(|[a, b]| ((b % 10) as u16, (b % 10 - a % 10) as i8))
+            .array_windows()
+            .for_each(|[a, b, c, d]| {
                 // a vec of size 19^4 is used for buckets of all possible windows and their banana count, so the index
                 // is found with a function
                 let index = calculate_index((a.1, b.1, c.1, d.1));

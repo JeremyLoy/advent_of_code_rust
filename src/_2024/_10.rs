@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use std::collections::{HashMap, HashSet};
 
 #[derive(Debug, Hash, PartialEq, Eq, Clone, Copy)]
@@ -69,10 +69,10 @@ pub fn calculate_path_scores(grid: &HashMap<Point, u8>, scoring_method: ScoringM
         let mut stack = vec![(trail_head, start_elevation)];
         while let Some((point, elevation)) = stack.pop() {
             for neighbor in point.neighbors() {
-                if let Some(&neighbor_value) = grid.get(&neighbor) {
-                    if neighbor_value == elevation + 1 {
-                        stack.push((neighbor, neighbor_value));
-                    }
+                if let Some(&neighbor_value) = grid.get(&neighbor)
+                    && neighbor_value == elevation + 1
+                {
+                    stack.push((neighbor, neighbor_value));
                 }
             }
             if elevation == 9 {
@@ -86,7 +86,7 @@ pub fn calculate_path_scores(grid: &HashMap<Point, u8>, scoring_method: ScoringM
     }
 
     grid.iter()
-        .filter(|(_, &value)| value == 0)
+        .filter(|&(_, &value)| value == 0)
         .map(|(&trail_head, &value)| {
             let (p1, p2) = traverse_trail(grid, trail_head, value);
 

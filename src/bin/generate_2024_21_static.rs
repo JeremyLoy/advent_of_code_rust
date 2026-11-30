@@ -95,9 +95,8 @@ fn calculate_shortest_path(start: char, end: char, keypad: Keypad) -> Vec<char> 
     #[allow(clippy::items_after_statements)]
     fn points_to_directions(path: &[(i8, i8)]) -> Vec<char> {
         let mut path = path
-            .windows(2)
-            .map(|window| {
-                let (a, b) = (window[0], window[1]);
+            .array_windows()
+            .map(|&[a, b]| {
                 match (b.0 - a.0, b.1 - a.1) {
                     (1, 0) => 'v',  // Move down
                     (-1, 0) => '^', // Move up
@@ -157,7 +156,7 @@ fn is_adjacent(a: (i8, i8), b: (i8, i8)) -> bool {
 /// A turn is defined as a change in direction (`<`, `^`, `v`, `>`).
 fn count_turns(path: &[char]) -> usize {
     path.iter()
-        .tuple_windows()
-        .filter(|&(&a, &b)| a != b && b != 'A')
+        .array_windows()
+        .filter(|&[&a, &b]| a != b && b != 'A')
         .count()
 }

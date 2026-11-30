@@ -1,9 +1,9 @@
 use crate::_2023::_16::Heading::{Down, Right, Up};
+use Heading::Left;
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 use std::fmt::{Display, Formatter, Write};
 use std::ops::Add;
-use Heading::Left;
 
 pub struct Contraption {
     grid: HashMap<Point, char>,

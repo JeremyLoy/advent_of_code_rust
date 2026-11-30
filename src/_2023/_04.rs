@@ -73,8 +73,8 @@ impl FromStr for LottoCard {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::to_lines;
     use crate::input_parsing::Input::{Path, Raw};
+    use crate::input_parsing::to_lines;
 
     #[test]
     fn test_1_sample() {

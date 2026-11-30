@@ -180,7 +180,7 @@ pub fn parse(input: &str) -> Machine {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rand::{thread_rng, Rng};
+    use rand::{RngExt, rng};
     use std::ops::BitAnd;
 
     const SAMPLE: &str = "\
@@ -343,11 +343,11 @@ x05 AND y05 -> z00
             );
         }
 
-        let mut rng = thread_rng();
+        let mut rng = rng();
         for _ in 0..1_000 {
             // 1000 random tests, adjust count depending on performance
-            let x: usize = rng.gen_range(0..(1usize << 44));
-            let y: usize = rng.gen_range(0..(1usize << 44));
+            let x: usize = rng.random_range(0..(1usize << 44));
+            let y: usize = rng.random_range(0..(1usize << 44));
             let expected = (x + y) & ((1usize << 45) - 1); // Expected value (simulate 45-bit addition)
             machine.reset(x, y, 45);
             machine.swaps = swaps.clone();

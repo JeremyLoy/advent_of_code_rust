@@ -70,7 +70,7 @@ impl FromStr for Workflow {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (key, rules) = s.split_once('{').ok_or("unable to split workflow")?;
         let rules = rules
-            .trim_end_matches('}')
+            .trim_suffix('}')
             .split(',')
             .map(str::parse)
             .collect::<Result<Vec<_>, _>>()?;
@@ -119,8 +119,8 @@ impl FromStr for Rule {
 }
 
 fn parse_parts(s: &str) -> Result<HashMap<char, i32>, Box<dyn Error>> {
-    s.trim_start_matches('{')
-        .trim_end_matches('}')
+    s.trim_prefix('{')
+        .trim_suffix('}')
         .split(',')
         .map(|s| s.split_once('=').ok_or("ratings must be splittable"))
         .map_ok(|(key, value)| {

@@ -81,6 +81,7 @@ cargo run --bin scaffold -- <year> <start_day> <session> [end_day]   # user-run 
 
 ### Known state (checked 2026-11-30, cargo 1.100.1)
 
+- The crate is on **edition 2024** (migrated 2026-11-30). Rustfmt therefore uses the 2024 style edition (version-sorted imports), and clippy's `collapsible_if` now expects let chains (`if let ... && cond`). `[lints.cargo] unused_dependencies` is denied.
 - `cargo clippy --all-targets` is clean (no errors or warnings), as is `cargo fmt --check`. Keep it that way: a newer toolchain adds lints over time, so if it starts failing on code you didn't touch, fix it as a separate, mechanical change.
 - `input/` is absent in a fresh checkout, so the tests can't be run there. All 58 referenced inputs (2021 days 1-8, 2023 days 1-25, 2024 days 1-25) were downloaded on 2026-11-30 and are used exactly as the website serves them, including the trailing newline. `cargo test --release` passes (228 passed, 16 ignored).
 - Parsing must tolerate that trailing newline. `to_vec` trims each token and `2024/09` trims its input, so keep any new parser trim-safe.

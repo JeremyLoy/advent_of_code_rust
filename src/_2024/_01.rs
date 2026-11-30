@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use itertools::Itertools;
 /// Parses the input string, which is expected to contain lines of two integers
 /// separated by whitespace. Each integer on a line represents a number in one

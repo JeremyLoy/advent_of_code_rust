@@ -23,7 +23,7 @@ pub fn advance_lantern_fish_days(mut hist: Vec<u128>, days: i32) -> u128 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::{to_vec, Input::*, Separator::*};
+    use crate::input_parsing::{Input::*, Separator::*, to_vec};
     #[test]
     fn test_1_sample() {
         let input = to_vec(Raw("3,4,3,1,2"), Comma);

@@ -29,8 +29,8 @@ pub fn count_of_increasing_pairs_in_windowed_sums(data: &[i32], window_size: usi
         .collect();
 
     let count_increasing: i32 = windowed_sums
-        .windows(2)
-        .filter(|window_pair| window_pair[0] < window_pair[1])
+        .array_windows()
+        .filter(|[previous, next]| previous < next)
         .count() as i32;
 
     count_increasing
@@ -38,9 +38,9 @@ pub fn count_of_increasing_pairs_in_windowed_sums(data: &[i32], window_size: usi
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::to_vec;
     use crate::input_parsing::Input::{Path, Raw};
     use crate::input_parsing::Separator::Newline;
+    use crate::input_parsing::to_vec;
 
     #[test]
     fn test_1_sample() {

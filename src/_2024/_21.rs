@@ -59,7 +59,7 @@ pub fn expand_code(
             return chunk.len();
         }
         let mut expanded_sequence = Vec::new();
-        for (from, to) in once('A').chain(chunk.chars()).tuple_windows() {
+        for [from, to] in once('A').chain(chunk.chars()).array_windows() {
             expanded_sequence.extend(lookup_table.get(&(from, to)).unwrap().clone());
         }
         let sum = make_chunks(&expanded_sequence)

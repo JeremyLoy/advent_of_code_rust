@@ -1,7 +1,7 @@
 [package]
 name = "advent_of_code_rust"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 #-- -Wclippy::style -Dwarnings -Dclippy::pedantic -Aclippy::cast-possible-truncation -Aclippy::must-use-candidate -Aclippy::implicit-hasher -Aclippy::missing-panics-doc -Aclippy::cast-sign-loss -Aclippy::cast-possible-wrap
@@ -27,13 +27,16 @@ implicit_hasher = "allow"
 
 [dependencies]
 clap = { version = "4.4.8", features = ["derive"] }
-itertools = "0.13.0"
+itertools = "0.15.0"
 rayon = "1.10.0"
-reqwest = { version = "0.12.9", features = ["blocking"] }
-rand = "0.8.5"
+reqwest = { version = "0.13.5", features = ["blocking"] }
+rand = "0.10.4"
 anyhow = "1.0.93"
 regex = "1.11.1"
-gif = "0.13.1"
+gif = "0.14.2"
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
+
+[lints.cargo]
+unused_dependencies = "deny"

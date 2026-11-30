@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use itertools::Itertools;
 
 #[derive(Debug)]
@@ -46,7 +46,7 @@ impl Report {
         I: Iterator<Item = &'a i32>,
     {
         let mut cmp = None;
-        iter.tuple_windows().all(|(left, right)| {
+        iter.array_windows().all(|[left, right]| {
             cmp.get_or_insert_with(|| if right < left { i32::gt } else { i32::lt });
 
             (1..=3).contains(&(left - right).abs()) && cmp.unwrap()(left, right)

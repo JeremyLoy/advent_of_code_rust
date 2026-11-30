@@ -138,12 +138,11 @@ pub fn find_vegetable_plots(grid: &HashMap<Point, char>) -> Vec<(Vec<Point>, cha
             plot.push(current);
 
             for neighbor in current.neighbors() {
-                if !visited.contains(&neighbor) {
-                    if let Some(&neighbor_value) = grid.get(&neighbor) {
-                        if neighbor_value == value {
-                            queue.push_front(neighbor);
-                        }
-                    }
+                if !visited.contains(&neighbor)
+                    && let Some(&neighbor_value) = grid.get(&neighbor)
+                    && neighbor_value == value
+                {
+                    queue.push_front(neighbor);
                 }
             }
         }

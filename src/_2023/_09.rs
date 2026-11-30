@@ -10,8 +10,8 @@ pub fn extrapolate(history: &[i32]) -> i32 {
     let sequences = sequences(history);
 
     let mut additional_column = vec![*sequences.first().unwrap().last().unwrap()];
-    for w in sequences.windows(2) {
-        additional_column.push(w[1].last().unwrap() + additional_column.last().unwrap());
+    for [_, next] in sequences.array_windows() {
+        additional_column.push(next.last().unwrap() + additional_column.last().unwrap());
     }
 
     *additional_column.last().unwrap()
@@ -30,8 +30,8 @@ fn sequences(history: &[i32]) -> Vec<Vec<i32>> {
             sequences
                 .last()
                 .unwrap()
-                .windows(2)
-                .map(|w| w[1] - w[0])
+                .array_windows()
+                .map(|[a, b]| b - a)
                 .collect(),
         );
     }

@@ -1,8 +1,8 @@
+use Heading::{Down, Left, Right, Up};
 use std::cmp::Ordering;
 use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::fmt::{Display, Formatter, Write};
 use std::ops::Add;
-use Heading::{Down, Left, Right, Up};
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 pub struct State {
@@ -85,14 +85,15 @@ pub fn djikstra(
         // Examine all neighbors of the current position.
         for heading in valid_headings {
             let next_state = current.state + heading;
-            if let Some(new_cost) = city.grid.get(&next_state.position) {
-                if !seen.contains(&next_state) && is_valid_next_move(current.state, heading) {
-                    seen.insert(next_state);
-                    frontier.push(Work {
-                        state: next_state,
-                        heat_loss: current.heat_loss + new_cost,
-                    });
-                }
+            if let Some(new_cost) = city.grid.get(&next_state.position)
+                && !seen.contains(&next_state)
+                && is_valid_next_move(current.state, heading)
+            {
+                seen.insert(next_state);
+                frontier.push(Work {
+                    state: next_state,
+                    heat_loss: current.heat_loss + new_cost,
+                });
             }
         }
     }

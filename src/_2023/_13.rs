@@ -1,6 +1,6 @@
 use crate::_2023::_13::Reflection::Horizontal;
-use std::str::FromStr;
 use Reflection::Vertical;
+use std::str::FromStr;
 
 pub struct Valley {
     horiz: Vec<String>,

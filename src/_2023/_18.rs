@@ -69,7 +69,7 @@ impl DigPlan {
         let s = s.split_whitespace();
         let mut s = s.skip(2);
         let rgb = s.next().ok_or("must have had rgb string")?;
-        let rgb = rgb.trim_end_matches(')').trim_start_matches("(#");
+        let rgb = rgb.trim_suffix(')').trim_prefix("(#");
         let amount = &rgb[0..5];
         let amount = u32::from_str_radix(amount, 16)?;
         let direction = &rgb[5..6];
@@ -140,8 +140,8 @@ pub fn cubic_meters_of_laval(dig_plan: &[DigPlan]) -> i64 {
             *acc = *acc + (plan.direction * plan.amount);
             Some(*acc)
         })
-        .tuple_windows()
-        .map(|(a, b)| {
+        .array_windows()
+        .map(|[a, b]| {
             let (x1, y1) = (i64::from(a.x), i64::from(a.y));
             let (x2, y2) = (i64::from(b.x), i64::from(b.y));
 

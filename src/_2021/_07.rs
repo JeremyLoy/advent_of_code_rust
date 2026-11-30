@@ -35,7 +35,7 @@ pub fn find_cheapest_horizontal_position(crabs: &[i32], fuel_calculator: fn(i32)
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::{to_vec, Input::*, Separator::*};
+    use crate::input_parsing::{Input::*, Separator::*, to_vec};
     use std::convert::identity;
     #[test]
     fn test_1_sample() {

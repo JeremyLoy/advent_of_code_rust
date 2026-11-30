@@ -15,10 +15,7 @@ pub fn parse(i: &[String]) -> (Vec<char>, HashMap<&str, (&str, &str)>) {
             let (key, values) = line.split_once('=').expect("line to be split on =");
 
             let (left, right) = values.split_once(',').expect("line has values");
-            let (left, right) = (
-                left.trim().trim_start_matches('('),
-                right.trim().trim_end_matches(')'),
-            );
+            let (left, right) = (left.trim().trim_prefix('('), right.trim().trim_suffix(')'));
 
             (key.trim(), (left, right))
         })
@@ -65,11 +62,7 @@ where
 }
 
 fn gcd(a: u64, b: u64) -> u64 {
-    if b == 0 {
-        a
-    } else {
-        gcd(b, a % b)
-    }
+    if b == 0 { a } else { gcd(b, a % b) }
 }
 
 fn lcm(a: u64, b: u64) -> u64 {
@@ -96,8 +89,8 @@ pub fn ghost_steps_to_z(instructions: &[char], graph: &HashMap<&str, (&str, &str
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input_parsing::to_lines;
     use crate::input_parsing::Input::{Path, Raw};
+    use crate::input_parsing::to_lines;
 
     #[test]
     fn test_1_sample() {
