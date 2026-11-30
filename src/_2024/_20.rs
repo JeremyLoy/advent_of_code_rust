@@ -1,33 +1,5 @@
+use crate::geometry::Point;
 use std::collections::HashSet;
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct Point {
-    pub x: i32,
-    pub y: i32,
-}
-
-impl Point {
-    pub fn neighbors(&self) -> Vec<Point> {
-        vec![
-            Point {
-                x: self.x,
-                y: self.y - 1,
-            }, // North
-            Point {
-                x: self.x,
-                y: self.y + 1,
-            }, // South
-            Point {
-                x: self.x - 1,
-                y: self.y,
-            }, // West
-            Point {
-                x: self.x + 1,
-                y: self.y,
-            }, // East
-        ]
-    }
-}
 
 pub struct Racetrack {
     pub start: Point,
@@ -38,7 +10,7 @@ pub struct Racetrack {
 }
 
 fn manhattan(p1: Point, p2: Point) -> usize {
-    (p1.x.abs_diff(p2.x) + p1.y.abs_diff(p2.y)) as usize
+    p1.manhattan_distance(p2) as usize
 }
 
 impl Racetrack {

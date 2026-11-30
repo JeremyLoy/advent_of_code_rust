@@ -1,42 +1,9 @@
-use crate::_2023::_18::Direction::{D, L, R, U};
+use crate::geometry::rdlu::{D, L, R, U};
+use crate::geometry::{Direction, Point};
 use itertools::Itertools;
 use std::collections::HashSet;
 use std::error::Error;
-use std::ops::{Add, Mul};
 use std::str::FromStr;
-
-#[derive(Copy, Clone)]
-pub enum Direction {
-    R,
-    D,
-    L,
-    U,
-}
-
-impl Mul<u32> for Direction {
-    type Output = Point;
-
-    fn mul(self, amount: u32) -> Self::Output {
-        match self {
-            U => Point {
-                x: 0,
-                y: -(amount as i32),
-            },
-            D => Point {
-                x: 0,
-                y: amount as i32,
-            },
-            L => Point {
-                x: -(amount as i32),
-                y: 0,
-            },
-            R => Point {
-                x: amount as i32,
-                y: 0,
-            },
-        }
-    }
-}
 
 impl FromStr for Direction {
     type Err = String;
@@ -86,45 +53,6 @@ impl DigPlan {
     }
 }
 
-#[derive(Hash, Eq, PartialEq, Copy, Clone)]
-pub struct Point {
-    x: i32,
-    y: i32,
-}
-impl Add<Point> for Point {
-    type Output = Point;
-    fn add(self, rhs: Point) -> Self::Output {
-        Point {
-            x: self.x + rhs.x,
-            y: self.y + rhs.y,
-        }
-    }
-}
-impl Add<Direction> for Point {
-    type Output = Point;
-
-    fn add(self, rhs: Direction) -> Self::Output {
-        match rhs {
-            U => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            D => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            L => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            R => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-        }
-    }
-}
-
 pub fn parse(input: &str) -> Vec<DigPlan> {
     input.lines().flat_map(DigPlan::parse).collect()
 }
@@ -137,7 +65,7 @@ pub fn cubic_meters_of_laval(dig_plan: &[DigPlan]) -> i64 {
     let area = dig_plan
         .iter()
         .scan(Point { x: 0, y: 0 }, |acc, plan| {
-            *acc = *acc + (plan.direction * plan.amount);
+            *acc = *acc + (plan.direction * (plan.amount as i32));
             Some(*acc)
         })
         .array_windows()

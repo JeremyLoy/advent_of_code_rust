@@ -1,4 +1,4 @@
-use Heading::{Down, Left, Right, Up};
+use crate::geometry::Direction::{self, Down, Left, Right, Up};
 use std::cmp::Ordering;
 use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::fmt::{Display, Formatter, Write};
@@ -7,14 +7,14 @@ use std::ops::Add;
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 pub struct State {
     position: Point,
-    heading: Heading,
+    heading: Direction,
     sequential_steps_in_heading: u32,
 }
 
-impl Add<Heading> for State {
+impl Add<Direction> for State {
     type Output = State;
 
-    fn add(self, rhs: Heading) -> Self::Output {
+    fn add(self, rhs: Direction) -> Self::Output {
         State {
             position: self.position + rhs,
             heading: rhs,
@@ -50,7 +50,7 @@ pub fn djikstra(
     start: Point,
     goal: Point,
     min_steps: u32,
-    is_valid_next_move: fn(State, Heading) -> bool,
+    is_valid_next_move: fn(State, Direction) -> bool,
 ) -> Option<u32> {
     // A min-heap of states to explore, with the ones having the lowest cost at the top.
     let mut frontier: BinaryHeap<Work> = BinaryHeap::new();
@@ -117,7 +117,7 @@ impl City {
                 y: self.height as isize,
             },
             1,
-            |s: State, h: Heading| s.sequential_steps_in_heading < 3 || s.heading != h,
+            |s: State, h: Direction| s.sequential_steps_in_heading < 3 || s.heading != h,
         )
         .expect("there should always be a path to the goal")
     }
@@ -130,7 +130,7 @@ impl City {
                 y: self.height as isize,
             },
             4,
-            |s: State, h: Heading| {
+            |s: State, h: Direction| {
                 if s.sequential_steps_in_heading > 9 {
                     s.heading != h
                 } else if s.sequential_steps_in_heading < 4 {
@@ -168,44 +168,7 @@ impl Display for City {
     }
 }
 
-#[derive(Eq, PartialEq, Hash, Copy, Clone, Debug, Default)]
-pub struct Point {
-    x: isize,
-    y: isize,
-}
-
-impl Add<Heading> for Point {
-    type Output = Point;
-
-    fn add(self, heading: Heading) -> Self::Output {
-        match heading {
-            Up => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Down => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Left => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Right => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-        }
-    }
-}
-
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Hash)]
-pub enum Heading {
-    Up,
-    Down,
-    Left,
-    Right,
-}
+pub type Point = crate::geometry::Point<isize>;
 
 pub fn parse(input: &str) -> City {
     let mut grid = HashMap::new();

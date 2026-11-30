@@ -1,10 +1,6 @@
+use crate::geometry::Point;
 use std::collections::HashMap;
 
-#[derive(Hash, Eq, PartialEq, Copy, Clone)]
-pub struct Point {
-    x: i32,
-    y: i32,
-}
 impl Point {
     pub fn parse_line_to_point(point_str: &str) -> Option<Self> {
         let (x_str, y_str) = point_str.split_once(',')?;

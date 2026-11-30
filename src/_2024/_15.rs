@@ -1,69 +1,7 @@
+use crate::geometry::{Direction, Point};
 use anyhow::{Result, anyhow};
 use std::collections::VecDeque;
 use std::collections::{HashMap, HashSet};
-use std::ops::{Add, Sub};
-
-#[derive(Hash, Eq, PartialEq, Debug, Copy, Clone)]
-pub struct Point {
-    x: i32,
-    y: i32,
-}
-impl Sub<Direction> for Point {
-    type Output = Point;
-
-    fn sub(self, direction: Direction) -> Self::Output {
-        match direction {
-            Direction::Up => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Direction::Down => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Direction::Left => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-            Direction::Right => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-        }
-    }
-}
-impl Add<Direction> for Point {
-    type Output = Point;
-
-    fn add(self, direction: Direction) -> Point {
-        match direction {
-            Direction::Up => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Direction::Down => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Direction::Left => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Direction::Right => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-        }
-    }
-}
-
-#[derive(Hash, Eq, PartialEq, Debug, Copy, Clone)]
-pub enum Direction {
-    Up,
-    Down,
-    Left,
-    Right,
-}
 
 impl Direction {
     pub fn from_char(c: char) -> Result<Self> {

@@ -1,34 +1,6 @@
+use crate::geometry::Point;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::str::FromStr;
-
-#[derive(Copy, Clone, Eq, PartialEq, Hash)]
-pub struct Point {
-    x: i32,
-    y: i32,
-}
-
-impl Point {
-    fn neighbors(self) -> [Point; 4] {
-        [
-            Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-            Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-        ]
-    }
-}
 
 pub struct SnowIsland {
     grid: HashMap<Point, char>,

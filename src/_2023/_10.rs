@@ -1,3 +1,5 @@
+use crate::geometry::Direction;
+use crate::geometry::compass::{East, North, South, West};
 use std::collections::{HashMap, HashSet};
 use std::fmt::{Display, Formatter};
 
@@ -11,25 +13,6 @@ pub enum Pipe {
     NW,
     G,
     S,
-}
-
-#[derive(Copy, Clone, Eq, PartialEq, Debug)]
-pub enum Heading {
-    N,
-    S,
-    E,
-    W,
-}
-
-impl Display for Heading {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::N => write!(f, "N"),
-            Self::S => write!(f, "S"),
-            Self::E => write!(f, "E"),
-            Self::W => write!(f, "W"),
-        }
-    }
 }
 
 impl Pipe {
@@ -63,11 +46,7 @@ impl Display for Pipe {
     }
 }
 
-#[derive(Eq, PartialEq, Hash, Clone, Copy, Debug)]
-pub struct Point {
-    x: usize,
-    y: usize,
-}
+pub type Point = crate::geometry::Point<usize>;
 pub fn parse_maze(input: &str) -> (Point, HashMap<Point, Pipe>) {
     let mut start = Point { x: 0, y: 0 };
     let mut maze = HashMap::new();
@@ -142,55 +121,55 @@ pub fn only_loop_as_string(
     s
 }
 
-pub fn find_starts_heading(start: Point, _maze: &HashMap<Point, Pipe>) -> (Heading, Pipe) {
+pub fn find_starts_heading(start: Point, _maze: &HashMap<Point, Pipe>) -> (Direction, Pipe) {
     // hardcode for now
     if start == (Point { x: 1, y: 1 }) {
-        (Heading::W, Pipe::SE)
+        (West, Pipe::SE)
     } else if start == (Point { x: 0, y: 2 }) {
-        (Heading::N, Pipe::SE)
+        (North, Pipe::SE)
     } else if start == (Point { x: 119, y: 72 }) {
-        (Heading::E, Pipe::NW)
+        (East, Pipe::NW)
     } else if start == (Point { x: 12, y: 4 }) {
-        (Heading::N, Pipe::SE)
+        (North, Pipe::SE)
     } else if start == (Point { x: 4, y: 0 }) {
-        (Heading::N, Pipe::SW)
+        (North, Pipe::SW)
     } else {
         panic!("unknown start point {start:?}")
     }
 }
 
-pub fn get_next_point(heading: Heading, cur_pipe: Pipe, cur_point: Point) -> (Heading, Point) {
+pub fn get_next_point(heading: Direction, cur_pipe: Pipe, cur_point: Point) -> (Direction, Point) {
     match (heading, cur_pipe) {
-        (Heading::N, Pipe::V) | (Heading::W, Pipe::NE) | (Heading::E, Pipe::NW) => (
-            Heading::N,
+        (North, Pipe::V) | (West, Pipe::NE) | (East, Pipe::NW) => (
+            North,
             Point {
                 x: cur_point.x,
                 y: cur_point.y - 1,
             },
         ),
-        (Heading::S, Pipe::V) | (Heading::W, Pipe::SE) | (Heading::E, Pipe::SW) => (
-            Heading::S,
+        (South, Pipe::V) | (West, Pipe::SE) | (East, Pipe::SW) => (
+            South,
             Point {
                 x: cur_point.x,
                 y: cur_point.y + 1,
             },
         ),
-        (Heading::W, Pipe::H) | (Heading::N, Pipe::SW) | (Heading::S, Pipe::NW) => (
-            Heading::W,
+        (West, Pipe::H) | (North, Pipe::SW) | (South, Pipe::NW) => (
+            West,
             Point {
                 x: cur_point.x - 1,
                 y: cur_point.y,
             },
         ),
-        (Heading::E, Pipe::H) | (Heading::S, Pipe::NE) | (Heading::N, Pipe::SE) => (
-            Heading::E,
+        (East, Pipe::H) | (South, Pipe::NE) | (North, Pipe::SE) => (
+            East,
             Point {
                 x: cur_point.x + 1,
                 y: cur_point.y,
             },
         ),
         #[allow(clippy::uninlined_format_args)]
-        (heading, pipe) => panic!("unknown heading pipe combo {}, {}", heading, pipe),
+        (heading, pipe) => panic!("unknown heading pipe combo {heading:?}, {pipe}"),
     }
 }
 

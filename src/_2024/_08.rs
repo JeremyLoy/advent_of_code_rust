@@ -2,19 +2,19 @@ use anyhow::Result;
 use itertools::Itertools;
 use std::collections::HashMap;
 
-pub struct Grid {
+pub struct SymbolLocations {
     pub width: i32,
     pub height: i32,
     pub data: HashMap<char, Vec<(i32, i32)>>,
 }
 
-impl Grid {
+impl SymbolLocations {
     pub fn point_in_bounds(&self, (x, y): &(i32, i32)) -> bool {
         *x >= 0 && *x <= self.width && *y >= 0 && *y <= self.height
     }
 }
 
-pub fn parse(input: &str) -> Result<Grid> {
+pub fn parse(input: &str) -> Result<SymbolLocations> {
     let mut height = 0;
     let mut width = 0;
     let mut data = HashMap::new();
@@ -29,14 +29,14 @@ pub fn parse(input: &str) -> Result<Grid> {
             }
         });
     });
-    Ok(Grid {
+    Ok(SymbolLocations {
         width: width as i32,
         height: height as i32,
         data,
     })
 }
 
-pub fn solve(input: &Grid) -> usize {
+pub fn solve(input: &SymbolLocations) -> usize {
     input
         .data
         .values()
@@ -52,7 +52,7 @@ pub fn solve(input: &Grid) -> usize {
         .count()
 }
 
-pub fn solve2(input: &Grid) -> usize {
+pub fn solve2(input: &SymbolLocations) -> usize {
     input
         .data
         .values()

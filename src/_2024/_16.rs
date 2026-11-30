@@ -1,48 +1,9 @@
+use crate::geometry::{Direction, Point};
 use anyhow::{Result, anyhow};
 use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::collections::{BinaryHeap, HashSet};
-use std::ops::Add;
 use std::str::FromStr;
-
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
-pub struct Point {
-    pub x: i32,
-    pub y: i32,
-}
-
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
-pub enum Direction {
-    Up,
-    Down,
-    Left,
-    Right,
-}
-
-impl Add<Direction> for Point {
-    type Output = Point;
-
-    fn add(self, direction: Direction) -> Self::Output {
-        match direction {
-            Direction::Up => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Direction::Down => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Direction::Left => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Direction::Right => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-        }
-    }
-}
 
 pub struct Maze {
     pub start: Point,
@@ -150,7 +111,7 @@ impl Maze {
     }
 
     fn manhattan(&self, point: Point) -> i32 {
-        (self.end.x - point.x).abs() + (self.end.y - point.y).abs()
+        self.end.manhattan_distance(point) as i32
     }
 }
 

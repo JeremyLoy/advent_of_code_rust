@@ -1,3 +1,4 @@
+use crate::geometry::{Direction, Point};
 use anyhow::Result;
 use rayon::iter::ParallelIterator;
 use rayon::prelude::IntoParallelIterator;
@@ -7,7 +8,7 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering::Relaxed;
 
-impl Display for Grid {
+impl Display for TrailMap {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         for y in 0..=self.max_y {
             for x in 0..=self.max_x {
@@ -22,28 +23,14 @@ impl Display for Grid {
 }
 
 #[derive(Debug)]
-pub struct Grid {
+pub struct TrailMap {
     map: HashMap<Point, char>,
     max_x: i32,
     max_y: i32,
     start: (Point, Direction),
 }
 
-#[derive(Copy, Clone, Eq, PartialEq, Hash, Debug)]
-pub struct Point {
-    x: i32,
-    y: i32,
-}
-
-#[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
-pub enum Direction {
-    Up,
-    Down,
-    Left,
-    Right,
-}
-
-pub fn parse(input: &str) -> Result<Grid> {
+pub fn parse(input: &str) -> Result<TrailMap> {
     let mut map = HashMap::new();
     let mut start = (Point { x: 0, y: 0 }, Direction::Up);
     let mut max_x = 0;
@@ -66,7 +53,7 @@ pub fn parse(input: &str) -> Result<Grid> {
         }
         max_y = max_y.max(y as i32);
     }
-    Ok(Grid {
+    Ok(TrailMap {
         map,
         max_x,
         max_y,
@@ -74,7 +61,7 @@ pub fn parse(input: &str) -> Result<Grid> {
     })
 }
 
-pub fn cycles(grid: &mut Grid) -> usize {
+pub fn cycles(grid: &mut TrailMap) -> usize {
     // walk it once to mutate the original grid, setting walked points
     travel_and_count(grid).unwrap();
     let counter = Arc::new(AtomicUsize::new(0));
@@ -100,7 +87,7 @@ pub fn cycles(grid: &mut Grid) -> usize {
                             false
                         }
                     }) {
-                        let mut new_grid = Grid {
+                        let mut new_grid = TrailMap {
                             start: grid.start,
                             max_x: grid.max_x,
                             max_y: grid.max_y,
@@ -120,7 +107,7 @@ pub fn cycles(grid: &mut Grid) -> usize {
         .sum()
 }
 
-pub fn travel_and_count(grid: &mut Grid) -> Option<usize> {
+pub fn travel_and_count(grid: &mut TrailMap) -> Option<usize> {
     let (mut current, mut direction) = (grid.start.0, grid.start.1);
     let mut travelled_positions = HashSet::new();
     let mut cycle_detector = HashSet::new();

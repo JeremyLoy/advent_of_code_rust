@@ -69,19 +69,12 @@ impl Universe {
         self.galaxies
             .iter()
             .combinations(2)
-            .map(|comb| manhattan_distance(*comb[0], *comb[1]))
+            .map(|comb| comb[0].manhattan_distance(*comb[1]))
             .sum::<u64>()
     }
 }
 
-#[derive(Copy, Clone)]
-pub struct Point {
-    x: u64,
-    y: u64,
-}
-pub fn manhattan_distance(a: Point, b: Point) -> u64 {
-    a.x.abs_diff(b.x) + a.y.abs_diff(b.y)
-}
+pub type Point = crate::geometry::Point<u64>;
 
 #[cfg(test)]
 mod tests {

@@ -1,34 +1,6 @@
+use crate::geometry::Point;
 use anyhow::{Result, anyhow};
 use std::collections::{HashMap, HashSet};
-
-#[derive(Debug, Hash, PartialEq, Eq, Clone, Copy)]
-pub struct Point {
-    pub x: i32,
-    pub y: i32,
-}
-
-impl Point {
-    pub fn neighbors(self) -> [Point; 4] {
-        [
-            Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-            Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-        ]
-    }
-}
 
 pub fn parse(input: &str) -> Result<HashMap<Point, u8>> {
     let mut grid = HashMap::new();

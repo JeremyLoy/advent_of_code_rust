@@ -1,10 +1,5 @@
+use crate::geometry::Point;
 use std::collections::{HashMap, HashSet};
-
-#[derive(Eq, PartialEq, Debug, Hash, Clone, Copy)]
-pub struct Point {
-    x: i32,
-    y: i32,
-}
 
 #[derive(Debug)]
 pub struct Schematic {

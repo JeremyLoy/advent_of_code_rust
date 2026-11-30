@@ -1,4 +1,5 @@
-use Direction::{East, North, South, West};
+use crate::geometry::Direction;
+use crate::geometry::compass::{East, North, South, West};
 use std::fmt;
 use std::fmt::Display;
 use std::ops::Range;
@@ -19,14 +20,6 @@ impl Display for Dish {
         }
         Ok(())
     }
-}
-
-#[derive(Copy, Clone)]
-pub enum Direction {
-    North,
-    South,
-    East,
-    West,
 }
 
 fn get_windows(column: &[char]) -> Vec<Range<usize>> {

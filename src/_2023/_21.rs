@@ -5,34 +5,7 @@ pub enum Plot {
     Soil,
     Rock,
 }
-#[derive(Eq, PartialEq, Copy, Clone, Hash, Debug)]
-pub struct Point {
-    x: i64,
-    y: i64,
-}
-
-impl Point {
-    fn neighbors(self) -> [Point; 4] {
-        [
-            Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-            Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-        ]
-    }
-}
+pub type Point = crate::geometry::Point<i64>;
 
 pub struct Garden {
     grid: HashMap<Point, Plot>,
@@ -68,7 +41,7 @@ impl Garden {
         let mut seen = HashSet::new();
         for point in points_within_manhattan_distance(self.start, steps, self.size) {
             if let Some(Soil) = self.grid.get(&point) {
-                let man_dist_even = manhattan_distance(self.start, point).is_multiple_of(2);
+                let man_dist_even = self.start.manhattan_distance(point).is_multiple_of(2);
                 if even_steps == man_dist_even {
                     seen.insert(point);
                 }
@@ -96,9 +69,6 @@ impl Garden {
             println!("{row}");
         }
     }
-}
-fn manhattan_distance(a: Point, b: Point) -> u64 {
-    a.x.abs_diff(b.x) + a.y.abs_diff(b.y)
 }
 fn translate_to_tile(point: Point, grid_size: i64) -> Point {
     Point {

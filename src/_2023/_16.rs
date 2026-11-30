@@ -1,9 +1,7 @@
-use crate::_2023::_16::Heading::{Down, Right, Up};
-use Heading::Left;
+use crate::geometry::Direction::{self, Down, Left, Right, Up};
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 use std::fmt::{Display, Formatter, Write};
-use std::ops::Add;
 
 pub struct Contraption {
     grid: HashMap<Point, char>,
@@ -11,16 +9,13 @@ pub struct Contraption {
     height: usize,
 }
 
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Hash)]
-pub enum Heading {
-    Up,
-    Down,
-    Left,
-    Right,
-}
-
 impl Contraption {
-    fn trace(&self, mut point: Point, mut heading: Heading, seen: &mut HashSet<(Point, Heading)>) {
+    fn trace(
+        &self,
+        mut point: Point,
+        mut heading: Direction,
+        seen: &mut HashSet<(Point, Direction)>,
+    ) {
         if seen.contains(&(point, heading)) {
             return;
         }
@@ -58,12 +53,12 @@ impl Contraption {
         }
     }
     pub fn count_energized(&self) -> usize {
-        let mut seen: HashSet<(Point, Heading)> = HashSet::new();
+        let mut seen: HashSet<(Point, Direction)> = HashSet::new();
         self.trace(Point { x: 0, y: 0 }, Right, &mut seen);
         let set: HashSet<Point> = seen.iter().map(|(point, _)| *point).collect::<HashSet<_>>();
         set.len()
     }
-    fn edges(&self) -> Vec<(Point, Heading)> {
+    fn edges(&self) -> Vec<(Point, Direction)> {
         let mut edges = Vec::new();
         for x in 0..self.width {
             edges.push((
@@ -104,7 +99,7 @@ impl Contraption {
         self.edges()
             .into_par_iter()
             .map(|(point, heading)| {
-                let mut seen: HashSet<(Point, Heading)> = HashSet::new();
+                let mut seen: HashSet<(Point, Direction)> = HashSet::new();
                 self.trace(point, heading, &mut seen);
                 let set: HashSet<Point> =
                     seen.iter().map(|(point, _)| *point).collect::<HashSet<_>>();
@@ -135,36 +130,7 @@ impl Display for Contraption {
     }
 }
 
-#[derive(Eq, PartialEq, Hash, Copy, Clone)]
-pub struct Point {
-    x: isize,
-    y: isize,
-}
-
-impl Add<Heading> for Point {
-    type Output = Point;
-
-    fn add(self, heading: Heading) -> Self::Output {
-        match heading {
-            Up => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Down => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Left => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Right => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-        }
-    }
-}
+pub type Point = crate::geometry::Point<isize>;
 
 pub fn parse(input: &str) -> Contraption {
     let mut grid = HashMap::new();

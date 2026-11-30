@@ -1,35 +1,8 @@
+use crate::geometry::Point;
 use itertools::Itertools;
 use std::collections::{HashMap, HashSet, VecDeque};
 
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
-pub struct Point {
-    pub x: i32,
-    pub y: i32,
-}
-
 impl Point {
-    /// Returns the neighbors of the point (N, S, E, W)
-    pub fn neighbors(&self) -> [Point; 4] {
-        [
-            Point {
-                x: self.x,
-                y: self.y - 1,
-            }, // North
-            Point {
-                x: self.x,
-                y: self.y + 1,
-            }, // South
-            Point {
-                x: self.x + 1,
-                y: self.y,
-            }, // East
-            Point {
-                x: self.x - 1,
-                y: self.y,
-            }, // West
-        ]
-    }
-
     // returns the 3 Points diagonal to this point
     // in order to check if it is a corner.
     // eg N+NE+E, S+SW+W

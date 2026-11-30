@@ -1,61 +1,7 @@
+use crate::geometry::{Direction, Point};
 use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::collections::{BinaryHeap, HashSet};
-use std::ops::Add;
-
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
-pub struct Point {
-    pub x: i32,
-    pub y: i32,
-}
-
-impl PartialOrd for Point {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for Point {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        match self.x.cmp(&other.x) {
-            std::cmp::Ordering::Equal => self.y.cmp(&other.y),
-            other => other,
-        }
-    }
-}
-
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
-pub enum Direction {
-    Up,
-    Down,
-    Left,
-    Right,
-}
-
-impl Add<Direction> for Point {
-    type Output = Point;
-
-    fn add(self, direction: Direction) -> Self::Output {
-        match direction {
-            Direction::Up => Point {
-                x: self.x,
-                y: self.y - 1,
-            },
-            Direction::Down => Point {
-                x: self.x,
-                y: self.y + 1,
-            },
-            Direction::Left => Point {
-                x: self.x - 1,
-                y: self.y,
-            },
-            Direction::Right => Point {
-                x: self.x + 1,
-                y: self.y,
-            },
-        }
-    }
-}
 
 pub struct MemorySpace {
     pub width: i32,
@@ -116,10 +62,6 @@ impl MemorySpace {
     }
 
     pub fn shortest_path(&self) -> Option<i32> {
-        fn manhattan_distance(a: Point, b: Point) -> i32 {
-            (a.x - b.x).abs() + (a.y - b.y).abs()
-        }
-
         let start = Point { x: 0, y: 0 };
         let goal = Point {
             x: self.width,
@@ -158,7 +100,7 @@ impl MemorySpace {
                     min_steps_by_points.insert(neighbor, tentative_next_steps);
 
                     let heuristic_with_steps =
-                        tentative_next_steps + manhattan_distance(neighbor, goal);
+                        tentative_next_steps + neighbor.manhattan_distance(goal) as i32;
                     priority_queue.push(Reverse((
                         heuristic_with_steps,
                         tentative_next_steps,
