@@ -1,3 +1,14 @@
+//! Prints the lookup table that `_21.rs` includes. From the repo root:
+//!
+//! ```shell
+//! cargo run -q -p aoc-2024 --bin generate_21_static
+//! ```
+//!
+//! The committed `assets/_21.txt` is this output after some hand-editing, so it isn't byte for
+//! byte the same: the `A,A,A` row appears twice here (`A` is on both keypads) but once in the
+//! asset, the asset has no trailing newline, and some lines are in a different order.
+//! `_21.rs` loads the table into a `HashMap`, so the order doesn't matter.
+
 use itertools::Itertools;
 use std::cmp::Ordering;
 use std::collections::HashMap;

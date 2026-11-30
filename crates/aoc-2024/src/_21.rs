@@ -3,13 +3,13 @@ use std::collections::HashMap;
 use std::iter::once;
 
 // a hardcoded list of all 141 possible permutations of input
-// see bin/generate_2024_21_static.rs for the solution
+// see bin/generate_21_static.rs for the solution (its output is assets/_21.txt)
 //
 // 11^2 = 121 for the digit pad (
 // 5^2 = 25 for the arrow key pad
 // -5 for AA (which exists in both lists) and <>, ^v, ><, v^ that would never be a useful move
 fn get_lookup_table() -> HashMap<(char, char), Vec<char>> {
-    let input = include_str!("_21.txt");
+    let input = include_str!("../assets/_21.txt");
     let mut lookup_table = HashMap::new();
     for line in input.lines() {
         let (first, second, chars) = line.split(',').collect_tuple().unwrap();

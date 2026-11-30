@@ -1,3 +1,10 @@
+//! Writes `circuit.dot` (a Graphviz drawing of the 2024 day 24 circuit) in the working directory.
+//! Reads the real input, so it needs `input/2024/24.txt`. From the repo root:
+//!
+//! ```shell
+//! cargo run -q -p aoc-2024 --bin generate_24_circuit
+//! ```
+
 use aoc_2024::_24::parse;
 use itertools::Itertools;
 use std::fs::File;

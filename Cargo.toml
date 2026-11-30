@@ -9,7 +9,6 @@ edition = "2024"
 # Dependency versions live here; each crate opts in with `name.workspace = true`.
 [workspace.dependencies]
 aoc-common = { path = "crates/aoc-common" }
-aoc-2024 = { path = "crates/aoc-2024" }
 clap = { version = "4.4.8", features = ["derive"] }
 itertools = "0.15.0"
 rayon = "1.10.0"

@@ -144,7 +144,7 @@ pub fn p2(mut roombas: Vec<(i32, i32, i32, i32)>) -> usize {
     seconds
 }
 
-// this function created the gif neighboring this file
+// this function created assets/_14.gif (it writes `_14.gif` in the working directory)
 // I then upscaled it with imagemagick instead of trying to do so in the code
 // convert _14.gif -filter point -resize 800% _14.gif
 #[allow(clippy::field_reassign_with_default)]
