@@ -1,0 +1,15 @@
+[package]
+name = "aoc-2026"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc-common.workspace = true
+anyhow.workspace = true
+itertools = "0.15.0"
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+
+[lints]
+workspace = true
