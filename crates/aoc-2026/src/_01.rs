@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{Context, Result};
 use aoc_common::day::Day;
 use itertools::Itertools;
 
@@ -8,7 +8,10 @@ impl Day for Solution {
     type Parsed = Vec<i64>;
 
     fn parse(input: &str) -> Result<Self::Parsed> {
-        Ok(input.lines().map(str::parse).collect::<Result<_, _>>()?)
+        input
+            .lines()
+            .map(|l| l.parse::<i64>().with_context(|| format!("bad id {l:?}")))
+            .collect()
     }
 
     fn part1(ids: &Self::Parsed) -> Result<String> {
