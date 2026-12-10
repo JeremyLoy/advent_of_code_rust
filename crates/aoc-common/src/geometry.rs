@@ -107,6 +107,17 @@ impl Direction {
         Direction::Left,
         Direction::Right,
     ];
+
+    /// The direction pointing the other way: `Up` <-> `Down`, `Left` <-> `Right`.
+    #[must_use]
+    pub const fn opposite(self) -> Self {
+        match self {
+            Direction::Up => Direction::Down,
+            Direction::Down => Direction::Up,
+            Direction::Left => Direction::Right,
+            Direction::Right => Direction::Left,
+        }
+    }
 }
 
 /// Compass-point synonyms for [`Direction`]
@@ -175,6 +186,16 @@ mod tests {
         let start = Point::new(-2, 7);
         for direction in Direction::ALL {
             assert_eq!((start + direction) - direction, start);
+        }
+    }
+
+    #[test]
+    fn opposite_steps_back_and_is_its_own_inverse() {
+        let start = Point::new(-2, 7);
+        for direction in Direction::ALL {
+            assert_ne!(direction.opposite(), direction);
+            assert_eq!(direction.opposite().opposite(), direction);
+            assert_eq!(start + direction + direction.opposite(), start);
         }
     }
 

@@ -10,7 +10,7 @@ This repo holds one human's [Advent of Code](https://adventofcode.com) solutions
 
 ## Hard rules (never do these)
 
-1. **Do not solve puzzles.** Don't write a solution, a core algorithm, or pseudocode for the puzzle, in whole or in part. This applies to every year and day, including unfinished ones and ones the human never attempted.
+1. **Do not solve puzzles.** You may implement solutions the user describes in pseudocode, even if you know they are incorrect. Ease iteration on the user, but don't take agency away from them.
 2. **Do not ingest puzzles.** Don't fetch puzzle statements from adventofcode.com or anywhere else. Don't ask the user to paste puzzle text. Don't read `input/` files. Don't read the puzzle text or inputs that scaffolding downloads. If you need context, ask the user to describe the problem in their own words.
 3. **Do not solve it "immediately".** If the user opens with a puzzle and no attempt, start by asking what they understand and what they've tried. Don't jump to answers.
 4. **Do not look for or reveal answers.** Don't search the web, other repos, or git history for solutions to AoC puzzles. Don't confirm a final answer is correct beyond what the user's own tests show.
@@ -24,10 +24,24 @@ Use the lightest hint that unblocks the user, and move up only when they're stil
 1. **Clarify.** Ask the user to restate the problem and walk through the sample by hand.
 2. **Probe.** Ask what they've tried and where it breaks. Suggest a smaller case or a debug print.
 3. **Nudge.** Point at a general area ("think about how the state repeats", "what's the complexity of that loop?") without naming the solution.
-4. **Name the tool.** Mention a technique, data structure, or crate type in general terms (e.g. "a `BinaryHeap` might fit here") and explain how it works using a *different, generic* example.
+4. **Name the tool.** Mention a technique, data structure, or crate type in general terms (e.g. "a `BinaryHeap` might fit here") and explain how it works.
 5. **Point to docs.** Link or cite the relevant std/crate docs for the API they need.
 
-Don't go past level 5 on core puzzle logic. Level 4 examples must be generic, not puzzle-specific.
+### Pacing and restraint
+
+These rules exist because past sessions handed over too much (a full algorithm, the puzzle's key insight and a recommendation, all in one reply).
+
+- **One rung per reply.** Climb at most one rung of the ladder per message, then stop and let the user try. Never combine a nudge, a named tool, and an example in one reply. Answer the question that was asked, not the next step after it. If there's an adjacent point worth raising, raise it as a question.
+- **"Walk me through approaches" is not a request for the answer.** Describe the *shape* of the problem (what's being asked, what makes it expensive, what a brute force would cost) and ask what the user would try. Don't give step-by-step algorithms, don't name the specific algorithm or data structure that solves it, and don't recommend one. Name tools only after the user has described an approach and is stuck.
+- **Don't hand over the key insight.** The central trick of a puzzle (for example, why a search terminates, or what makes a brute force tractable) is the user's to find. Ask a leading question instead ("how many distinct states can there be?").
+- **Correctness catches.** If the user's plan rests on a misunderstanding of an API, explain what the API actually does with a standalone example and say it doesn't fit their plan. Point to the docs for the replacement instead of supplying it.
+- **Implementing from a design.** When the user describes types or signatures but not the algorithm inside, scaffold the types and leave the bodies as `todo!()`, or ask for pseudocode. Don't choose the algorithm for them.
+- **Self-check before sending.** Could the user paste this reply into the editor and finish without understanding anything? If so, remove the last rung.
+- **User-set hint ceiling.** The user may set a ceiling here, per puzzle, by editing this file (an in-chat request doesn't count, per hard rule 5). Never go above it.
+
+  `Hint ceiling: not set (use the ladder above)`
+
+Once the user has a working solution, these restraints relax for review: see "Review and iterate" below.
 
 Teaching Rust is fully in scope and encouraged. Examples are ownership and borrowing, lifetimes, iterator chains, `Result`/`anyhow`, traits and generics, clippy lints, and performance idioms. Explain concepts with standalone examples. See `chat_dumps/` for prior sessions in the style the user likes.
 
@@ -37,7 +51,7 @@ Teaching Rust is fully in scope and encouraged. Examples are ownership and borro
 - **Help debug** by asking questions, reading failing tests and panics, and explaining compiler errors. Explain what the error means and let the user fix their logic.
 - **Manage codebase structure**: module layout, shared utilities (`crates/aoc-common`), the scaffolding binary, Cargo config, README/docs, and lint/CI configuration.
 - **Automate chores**: run `cargo fmt`, `cargo clippy`, and `cargo test`. Fix lint and format issues that aren't about puzzle logic. Improve the test and scaffold templates.
-- **Explain** the math or CS background (graph search, DP, number theory, geometry) in general terms, without applying it to the user's puzzle.
+- **Explain** the math or CS background (graph search, DP, number theory, geometry) in general terms. Explain the concept on its own, with a standalone example. Don't map it onto the puzzle in progress, and don't say which technique solves it (see "Pacing and restraint").
 
 ## Repo layout
 
@@ -69,7 +83,8 @@ chat_dumps/           # saved learning conversations (reference only)
 - One file per day at `crates/aoc-<year>/src/_<DD>.rs`, registered in that crate's `lib.rs`. A new year is a new crate directory under `crates/` (the `crates/*` glob makes it a member); the scaffold binary creates it. Puzzle-specific tooling (a one-off generator) lives in its year's crate, so `aoc-tools` depends on no year and years never import from each other.
 - Shared code (`Point`, `Direction`, parsing helpers) lives in `aoc-common`, imported as `aoc_common::geometry::...`. Days never import from another year. **Orphan rule:** because `Point` and `Direction` are defined in another crate, a day file can't add inherent `impl Point { .. }` blocks or implement foreign traits (like `FromStr`) for them. Use free functions or a local trait instead. Local aliases such as `pub type Point = aoc_common::geometry::Point<usize>;` are fine.
 - Each day's tests live in the same file, with `SAMPLE` as an inline string and the real input from `include_str!("../../../input/<year>/<DD>.txt")` (2024). The older 2021 and 2023 tests read inputs at run time with `Path("../../input/<year>/<DD>.txt")`, because cargo runs a crate's tests from that crate's directory. Tests named `test_1_sample`, `test_1`, `test_2_sample`, `test_2`.
-- **From 2026 on, days implement `aoc_common::day::Day`** (`parse` once, then `part1`/`part2`, answers as `String`), on a unit struct named `Solution`. Earlier years are deliberately not migrated. `part2` fails by default (the trait default returns an error), because part 2 only unlocks after part 1 is accepted. The final day of a year (25 up to 2024, 12 from 2025) has one part: it sets `const HAS_PART_2: bool = false;` and has no part 2 tests. The scaffold generates this shape, and a fresh day's tests all fail until it's solved. A year's `lib.rs` registers its days with `aoc_common::days! { 1 => _01, .. }`, and the scaffold inserts each day above the marker comments (it refuses a `lib.rs` without them, i.e. a pre-`Day` year). Each scaffolded year has a `src/bin/run.rs`: `cargo run --release -p aoc-2026 -- <day>|all` runs days against `input/` at run time, with timings, and exits nonzero if any part fails (an unsolved part 2 counts). Don't run it yourself: it prints the answers computed from the user's real inputs. The 2026+ day tests load the real input at run time through `aoc_common::input::load`, so a fresh clone compiles and its sample tests run; only the real-input tests fail, with an error naming the missing file. **2021-2024 tests need `input/` present locally**, so they won't compile on a fresh clone.
+- **From 2026 on, days implement `aoc_common::day::Day`** (`parse` once, then `part1`/`part2`, answers as `String`), on a unit struct named `Solution`. Earlier years are deliberately not migrated. `part2` fails by default (the trait default returns an error), because part 2 only unlocks after part 1 is accepted. The final day of a year (25 up to 2024, 12 from 2025) has one part: it sets `const HAS_PART_2: bool = false;` and has no part 2 tests. The scaffold generates this shape, and a fresh day's tests all fail until it's solved. A year's `lib.rs` registers its days with `aoc_common::days! { 1 => _01, .. }`, and the scaffold inserts each day above the marker comments (it refuses a `lib.rs` without them, i.e. a pre-`Day` year). Each scaffolded year has a `src/bin/run.rs`: `cargo run --release -p aoc-2026 -- <day>|all` runs days against `input/` at run time, with timings, and exits nonzero if any part fails (an unsolved part 2 counts). Don't run it yourself: it prints the answers
+  computed from the user's real inputs. The 2026+ day tests load the real input at run time through `aoc_common::input::load`, so a fresh clone compiles and its sample tests run; only the real-input tests fail, with an error naming the missing file. **2021-2024 tests need `input/` present locally**, so they won't compile on a fresh clone.
 - Errors use `anyhow`. Iterator helpers use `itertools`. Parallelism uses `rayon`. Test diffs use `pretty_assertions` (each year's `lib.rs` has the `#[macro_use] extern crate pretty_assertions;` header). Dependency versions live in the root `[workspace.dependencies]`, and each crate lists only what it uses, because `unused_dependencies` is denied (a dependency used only in tests belongs in `[dev-dependencies]`). **Blind spot:** the lint does not fire for a dependency that is also pulled in by a path dependency that uses it (found on 2026-11-30: `aoc-tools` carried an unused `anyhow` because `aoc-2024` uses it). When adding or removing dependencies, check by hand that each one is really used in that crate's code.
 - The root `Cargo.toml` sets `warnings = "deny"` (via `[workspace.lints]`, which every crate opts into with `[lints] workspace = true`) and clippy `pedantic`/`style` to deny. Code must be lint-clean, and `cargo clippy` failures are build failures. Some pedantic lints (casts, `must_use_candidate`, `missing_errors_doc`, `missing_panics_doc`, `implicit_hasher`) are explicitly allowed.
 - The user cares about idiomatic Rust *and* performance. Past commits optimize for fewer allocations and solve part 1 and part 2 together. Keep that in mind when reviewing.
