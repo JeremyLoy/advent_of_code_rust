@@ -10,7 +10,10 @@ pub mod _05;
 pub mod _06;
 pub mod _07;
 pub mod _08;
-//pub mod _09;
+pub mod _09;
+pub mod _10;
+pub mod _11;
+pub mod _12;
 // scaffold: new `pub mod` lines go above this marker
 
 aoc_common::days! {
@@ -22,6 +25,9 @@ aoc_common::days! {
     6 => _06,
     7 => _07,
     8 => _08,
-  //  9 => _09,
+   9 => _09,
+    10 => _10,
+    11 => _11,
+    12 => _12,
     // scaffold: new registrations go above this marker
 }
