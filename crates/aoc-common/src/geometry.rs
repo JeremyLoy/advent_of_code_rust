@@ -92,20 +92,30 @@ impl<T: Sub<Output = T>> Sub for Point<T> {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+/// The derived `Ord` follows declaration order (clockwise from `Up`), so it can be used to
+/// normalise an unordered pair of directions. [`Direction::ALL`] keeps its own order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Direction {
     Up,
+    Right,
     Down,
     Left,
-    Right,
 }
 
 impl Direction {
+    /// This direction's position in declaration order (and so in `Ord`): `Up` 0, `Right` 1,
+    /// `Down` 2, `Left` 3. Handy for indexing a `[T; 4]` by side.
+    #[must_use]
+    pub const fn index(self) -> usize {
+        self as usize
+    }
+
+    /// Every direction, in the same clockwise order as the variants and `Ord`.
     pub const ALL: [Direction; 4] = [
         Direction::Up,
+        Direction::Right,
         Direction::Down,
         Direction::Left,
-        Direction::Right,
     ];
 
     /// The direction pointing the other way: `Up` <-> `Down`, `Left` <-> `Right`.
@@ -190,6 +200,15 @@ mod tests {
     }
 
     #[test]
+    fn all_is_in_declaration_order() {
+        let mut sorted = Direction::ALL;
+        sorted.sort();
+
+        assert_eq!(sorted, Direction::ALL);
+        assert_eq!(Direction::ALL.map(Direction::index), [0, 1, 2, 3]);
+    }
+
+    #[test]
     fn opposite_steps_back_and_is_its_own_inverse() {
         let start = Point::new(-2, 7);
         for direction in Direction::ALL {
@@ -205,9 +224,9 @@ mod tests {
             Point::new(0, 0).neighbors(),
             [
                 Point::new(0, -1),
+                Point::new(1, 0),
                 Point::new(0, 1),
                 Point::new(-1, 0),
-                Point::new(1, 0),
             ]
         );
     }
